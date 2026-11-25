@@ -1,0 +1,36 @@
+- content:
+  - segment:
+    - waypoint:
+        action: follow
+        constraint:
+          format: ext_c_expression
+          value: \result == 3
+        location:
+          column: 28
+          file_name: ../../project/sv-benchmarks/c/array-fpi/ifcompf.c
+          line: 23
+        type: function_return
+  - segment:
+    - waypoint:
+        action: follow
+        location:
+          column: 58
+          file_name: ../../project/sv-benchmarks/c/array-fpi/ifcompf.c
+          line: 15
+        type: target
+  entry_type: violation_sequence
+  metadata:
+    creation_time: '2026-11-22T12:22:42Z'
+    format_version: '2.1'
+    producer:
+      name: symbiotic
+      version: 11.0.0
+    task:
+      data_model: ILP32
+      input_file_hashes:
+        ../../project/sv-benchmarks/c/array-fpi/ifcompf.c: c976745169334e455668d4a00daf76f0c92e9088cf6a3d705adecbf8b82b6740
+      input_files:
+      - ../../project/sv-benchmarks/c/array-fpi/ifcompf.c
+      language: C
+      specification: CHECK( init(main()), LTL(G ! call(reach_error())) )
+    uuid: 45b99d2c-3933-475b-8f2c-6204dabb9e85

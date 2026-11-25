@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage{booktabs}
+\begin{document}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Metric & Symbiotic & DeepSeek & Symbiotic + DeepSeek \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Reachable ($n=27$)}} \\
+Precision & 100.0\% & 66.7\% & 100.0\% \\
+Recall & 70.4\% & 22.2\% & 22.2\% \\
+F1 & 82.6\% & 33.3\% & 36.4\% \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Unreachable ($n=73$)}} \\
+Precision & 100.0\% & 77.0\% & 76.2\% \\
+Recall & 20.5\% & 91.8\% & 83.6\% \\
+F1 & 34.1\% & 83.8\% & 79.7\% \\
+\midrule
+Balanced accuracy & 45.5\% & 57.0\% & 52.9\% \\
+Coverage & 34.0\% & 96.0\% & 86.0\% \\
+Unknown & 0 & 4 & 14 \\
+Timeout & 65 & 0 & 0 \\
+Error & 1 & 0 & 0 \\
+API failure & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Array reachability on 100 paired tasks. Each class recall uses
+all tasks of that class. Abstentions, timeouts, and errors count as
+misses for their true class. Balanced accuracy is the mean class recall.}
+\end{table}
+
+We used the SV-COMP 2026 Symbiotic submission (11.0.0) with a 60-second wall-clock
+limit per task and six concurrent tasks. Both model results use DeepSeek-V4.1-Flash-1017.
+The pure model predictions come from the prior experiment on the identical program text.
+\end{document}

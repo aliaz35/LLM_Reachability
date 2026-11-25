@@ -1,0 +1,13 @@
+directory,available,sampled,unreachable,reachable
+array-cav19,13,3,3,0
+array-crafted,43,10,10,0
+array-examples,89,21,14,7
+array-fpi,124,29,14,15
+array-industry-pattern,17,4,3,1
+array-lopstr16,11,2,2,0
+array-multidimensional,20,5,5,0
+array-patterns,37,9,7,2
+array-programs,16,4,3,1
+array-tiling,29,7,7,0
+reducercommutativity,28,6,5,1
+Selected 100 of 427 tasks with seed 224.

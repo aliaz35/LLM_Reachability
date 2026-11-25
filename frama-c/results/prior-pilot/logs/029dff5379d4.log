@@ -1,0 +1,1845 @@
+INFO	SETUP	00:00	Frama-C is bundled with Frama-C-SV, setting up this version for usage
+INFO	SETUP	00:00	Bundled FRAMA-C has been setup successfully
+INFO	SETUP	00:00	The following version of frama-c located at /tmp/frama-sv-aplk_8ra/framac/bin/frama-c will be used:
+INFO	SETUP	00:00	25.0 (Manganese)
+INFO	WHY3	00:01	Prover Alt-Ergo version 2.4.2 is not recognized.
+INFO	WHY3	00:01	  Known versions for this prover: 2.4.0, 2.4.1.
+INFO	WHY3	00:01	1 prover(s) added (including 1 prover(s) with an unrecognized version)
+INFO	WHY3	00:01	Save config to /tmp/frama-sv-aplk_8ra/.why3.conf
+INFO	WHY3	00:01	
+WARNING	WRAPPER	00:01	Parsing of program failed, running Frama-C without function inlining
+INFO	WRAPPER	00:01	Executing Frama-C with command "/tmp/frama-sv-aplk_8ra/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 0 /tmp/frama-sv-aplk_8ra/output/program.c /tmp/frama-sv-aplk_8ra/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-aplk_8ra/output/report.csv"
+INFO	FRAMAC	00:02	[kernel] Parsing /tmp/frama-sv-aplk_8ra/output/program.c (with preprocessing)
+INFO	FRAMAC	00:02	[kernel] Parsing /tmp/frama-sv-aplk_8ra/harness.c (with preprocessing)
+INFO	FRAMAC	00:02	[eva] Option -eva-precision 0 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:02	  option -eva-min-loop-unroll set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-auto-loop-unroll set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-widening-delay set to 1.
+INFO	FRAMAC	00:02	  option -eva-partition-history set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-slevel set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-ilevel set to 8 (default value).
+INFO	FRAMAC	00:02	  option -eva-plevel set to 10.
+INFO	FRAMAC	00:02	  option -eva-subdivide-non-linear set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-remove-redundant-alarms set to false.
+INFO	FRAMAC	00:02	  option -eva-domains set to 'cvalue' (default value).
+INFO	FRAMAC	00:02	  option -eva-split-return set to '' (default value).
+INFO	FRAMAC	00:02	  option -eva-equality-through-calls set to 'none'.
+INFO	FRAMAC	00:02	  option -eva-octagon-through-calls set to false (default value).
+INFO	FRAMAC	00:02	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:02	[eva] Computing initial state
+INFO	FRAMAC	00:02	[eva] Initial state computed
+INFO	FRAMAC	00:02	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:02	  
+INFO	FRAMAC	00:02	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:02	  starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:23: Warning: 
+INFO	FRAMAC	00:02	  accessing uninitialized left-value. assert \initialized(&a[i]);
+INFO	FRAMAC	00:02	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:22: 
+INFO	FRAMAC	00:02	  starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:02	  accessing uninitialized left-value. assert \initialized(&b[i]);
+INFO	FRAMAC	00:02	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:25: 
+INFO	FRAMAC	00:02	  starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:02	  signed overflow. assert b[i] + i ≤ 2147483647;
+INFO	FRAMAC	00:02	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:30: Warning: 
+INFO	FRAMAC	00:02	  accessing uninitialized left-value. assert \initialized(&b[x]);
+INFO	FRAMAC	00:02	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:12: Warning: 
+INFO	FRAMAC	00:02	  signed overflow.
+INFO	FRAMAC	00:02	  assert (int)((long long)(-2147483648)) * (int)(-1) ≤ 2147483647;
+INFO	FRAMAC	00:02	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:29: 
+INFO	FRAMAC	00:02	  starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva] done for function main
+INFO	FRAMAC	00:02	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:12: 
+INFO	FRAMAC	00:02	  assertion 'Eva,signed_overflow' got final status invalid.
+INFO	FRAMAC	00:02	[eva] ====== VALUES COMPUTED ======
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function reach_error:
+INFO	FRAMAC	00:02	  NON TERMINATING FUNCTION
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function __VERIFIER_assert:
+INFO	FRAMAC	00:02	  
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function main:
+INFO	FRAMAC	00:02	  a[0..99999] ∈ {42} or UNINITIALIZED
+INFO	FRAMAC	00:02	  b[0..99999] ∈ [42..2147483647] or UNINITIALIZED
+INFO	FRAMAC	00:02	  i ∈ {100000}
+INFO	FRAMAC	00:02	  x ∈ {100000}
+INFO	FRAMAC	00:02	  __retres ∈ {0}
+INFO	FRAMAC	00:02	[eva:summary] ====== ANALYSIS SUMMARY ======
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	  3 functions analyzed (out of 19): 15% coverage.
+INFO	FRAMAC	00:02	  In these functions, 35 statements reached (out of 38): 92% coverage.
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	  No errors or warnings raised during the analysis.
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	  5 alarms generated by the analysis:
+INFO	FRAMAC	00:02	       3 accesses to uninitialized left-values
+INFO	FRAMAC	00:02	       2 integer overflows
+INFO	FRAMAC	00:02	  1 of them is a sure alarm (invalid status).
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	  No logical properties have been reached by the analysis.
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_bool
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_char
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_int
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_long
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_uchar
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_uint
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_ulong
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_alloca
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_huge_val
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_huge_valf
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_inff
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_memcpy
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_memmove
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_memset
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_nan
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_nanf
+INFO	FRAMAC	00:02	[report] Dumping properties in '/tmp/frama-sv-aplk_8ra/output/report.csv'
+INFO	WRAPPER	00:03	Executing Frama-C with command "/tmp/frama-sv-aplk_8ra/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 3 /tmp/frama-sv-aplk_8ra/output/program.c /tmp/frama-sv-aplk_8ra/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-aplk_8ra/output/report.csv"
+INFO	FRAMAC	00:03	[kernel] Parsing /tmp/frama-sv-aplk_8ra/output/program.c (with preprocessing)
+INFO	FRAMAC	00:03	[kernel] Parsing /tmp/frama-sv-aplk_8ra/harness.c (with preprocessing)
+INFO	FRAMAC	00:04	[eva] Option -eva-precision 3 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:04	  option -eva-min-loop-unroll set to 0 (default value).
+INFO	FRAMAC	00:04	  option -eva-auto-loop-unroll set to 64.
+INFO	FRAMAC	00:04	  option -eva-widening-delay set to 2.
+INFO	FRAMAC	00:04	  option -eva-partition-history set to 0 (default value).
+INFO	FRAMAC	00:04	  option -eva-slevel set to 35.
+INFO	FRAMAC	00:04	  option -eva-ilevel set to 24.
+INFO	FRAMAC	00:04	  option -eva-plevel set to 70.
+INFO	FRAMAC	00:04	  option -eva-subdivide-non-linear set to 60.
+INFO	FRAMAC	00:04	  option -eva-remove-redundant-alarms set to true (default value).
+INFO	FRAMAC	00:04	  option -eva-domains set to 'cvalue,equality,gauges,symbolic-locations'.
+INFO	FRAMAC	00:04	  option -eva-split-return set to '' (default value).
+INFO	FRAMAC	00:04	  option -eva-equality-through-calls set to 'none'.
+INFO	FRAMAC	00:04	  option -eva-octagon-through-calls set to false (default value).
+INFO	FRAMAC	00:04	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:04	[eva] Computing initial state
+INFO	FRAMAC	00:04	[eva] Initial state computed
+INFO	FRAMAC	00:04	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:04	  
+INFO	FRAMAC	00:04	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:04	  starting to merge loop iterations
+INFO	FRAMAC	00:04	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:23: Warning: 
+INFO	FRAMAC	00:04	  accessing uninitialized left-value. assert \initialized(&a[i]);
+INFO	FRAMAC	00:04	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:22: 
+INFO	FRAMAC	00:04	  starting to merge loop iterations
+INFO	FRAMAC	00:04	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:04	  accessing uninitialized left-value. assert \initialized(&b[i]);
+INFO	FRAMAC	00:04	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:25: 
+INFO	FRAMAC	00:04	  starting to merge loop iterations
+INFO	FRAMAC	00:04	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:04	  signed overflow. assert b[i] + i ≤ 2147483647;
+INFO	FRAMAC	00:04	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:30: Warning: 
+INFO	FRAMAC	00:04	  accessing uninitialized left-value. assert \initialized(&b[x]);
+INFO	FRAMAC	00:04	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:12: Warning: 
+INFO	FRAMAC	00:04	  signed overflow.
+INFO	FRAMAC	00:04	  assert (int)((long long)(-2147483648)) * (int)(-1) ≤ 2147483647;
+INFO	FRAMAC	00:04	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:29: 
+INFO	FRAMAC	00:04	  starting to merge loop iterations
+INFO	FRAMAC	00:04	[eva] done for function main
+INFO	FRAMAC	00:04	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:12: 
+INFO	FRAMAC	00:04	  assertion 'Eva,signed_overflow' got final status invalid.
+INFO	FRAMAC	00:04	[eva] ====== VALUES COMPUTED ======
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function reach_error:
+INFO	FRAMAC	00:04	  NON TERMINATING FUNCTION
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function __VERIFIER_assert:
+INFO	FRAMAC	00:04	  
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function main:
+INFO	FRAMAC	00:04	  a[0..34] ∈ {42}
+INFO	FRAMAC	00:04	   [35..99999] ∈ {42} or UNINITIALIZED
+INFO	FRAMAC	00:04	  b[0] ∈ {42}
+INFO	FRAMAC	00:04	   [1] ∈ {43}
+INFO	FRAMAC	00:04	   [2] ∈ {44}
+INFO	FRAMAC	00:04	   [3] ∈ {45}
+INFO	FRAMAC	00:04	   [4] ∈ {46}
+INFO	FRAMAC	00:04	   [5] ∈ {47}
+INFO	FRAMAC	00:04	   [6] ∈ {48}
+INFO	FRAMAC	00:04	   [7] ∈ {49}
+INFO	FRAMAC	00:04	   [8] ∈ {50}
+INFO	FRAMAC	00:04	   [9] ∈ {51}
+INFO	FRAMAC	00:04	   [10] ∈ {52}
+INFO	FRAMAC	00:04	   [11] ∈ {53}
+INFO	FRAMAC	00:04	   [12] ∈ {54}
+INFO	FRAMAC	00:04	   [13] ∈ {55}
+INFO	FRAMAC	00:04	   [14] ∈ {56}
+INFO	FRAMAC	00:04	   [15] ∈ {57}
+INFO	FRAMAC	00:04	   [16] ∈ {58}
+INFO	FRAMAC	00:04	   [17] ∈ {59}
+INFO	FRAMAC	00:04	   [18] ∈ {60}
+INFO	FRAMAC	00:04	   [19] ∈ {61}
+INFO	FRAMAC	00:04	   [20] ∈ {62}
+INFO	FRAMAC	00:04	   [21] ∈ {63}
+INFO	FRAMAC	00:04	   [22] ∈ {64}
+INFO	FRAMAC	00:04	   [23] ∈ {65}
+INFO	FRAMAC	00:04	   [24] ∈ {66}
+INFO	FRAMAC	00:04	   [25] ∈ {67}
+INFO	FRAMAC	00:04	   [26] ∈ {68}
+INFO	FRAMAC	00:04	   [27] ∈ {69}
+INFO	FRAMAC	00:04	   [28] ∈ {70}
+INFO	FRAMAC	00:04	   [29] ∈ {71}
+INFO	FRAMAC	00:04	   [30] ∈ {72}
+INFO	FRAMAC	00:04	   [31] ∈ {73}
+INFO	FRAMAC	00:04	   [32] ∈ {74}
+INFO	FRAMAC	00:04	   [33] ∈ {75}
+INFO	FRAMAC	00:04	   [34] ∈ {76}
+INFO	FRAMAC	00:04	   [35..99999] ∈ [42..2147483647] or UNINITIALIZED
+INFO	FRAMAC	00:04	  i ∈ {100000}
+INFO	FRAMAC	00:04	  x ∈ {100000}
+INFO	FRAMAC	00:04	  __retres ∈ {0}
+INFO	FRAMAC	00:04	[eva:summary] ====== ANALYSIS SUMMARY ======
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	  3 functions analyzed (out of 19): 15% coverage.
+INFO	FRAMAC	00:04	  In these functions, 35 statements reached (out of 38): 92% coverage.
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	  No errors or warnings raised during the analysis.
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	  5 alarms generated by the analysis:
+INFO	FRAMAC	00:04	       3 accesses to uninitialized left-values
+INFO	FRAMAC	00:04	       2 integer overflows
+INFO	FRAMAC	00:04	  1 of them is a sure alarm (invalid status).
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	  No logical properties have been reached by the analysis.
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_bool
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_char
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_int
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_long
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_uchar
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_uint
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_ulong
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_alloca
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_huge_val
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_huge_valf
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_inff
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_memcpy
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_memmove
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_memset
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_nan
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_nanf
+INFO	FRAMAC	00:04	[report] Dumping properties in '/tmp/frama-sv-aplk_8ra/output/report.csv'
+INFO	WRAPPER	00:04	Executing Frama-C with command "/tmp/frama-sv-aplk_8ra/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 6 /tmp/frama-sv-aplk_8ra/output/program.c /tmp/frama-sv-aplk_8ra/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-aplk_8ra/output/report.csv"
+INFO	FRAMAC	00:04	[kernel] Parsing /tmp/frama-sv-aplk_8ra/output/program.c (with preprocessing)
+INFO	FRAMAC	00:05	[kernel] Parsing /tmp/frama-sv-aplk_8ra/harness.c (with preprocessing)
+INFO	FRAMAC	00:05	[eva] Option -eva-precision 6 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:05	  option -eva-min-loop-unroll set to 0 (default value).
+INFO	FRAMAC	00:05	  option -eva-auto-loop-unroll set to 192.
+INFO	FRAMAC	00:05	  option -eva-widening-delay set to 4.
+INFO	FRAMAC	00:05	  option -eva-partition-history set to 1.
+INFO	FRAMAC	00:05	  option -eva-slevel set to 160.
+INFO	FRAMAC	00:05	  option -eva-ilevel set to 64.
+INFO	FRAMAC	00:05	  option -eva-plevel set to 200 (default value).
+INFO	FRAMAC	00:05	  option -eva-subdivide-non-linear set to 120.
+INFO	FRAMAC	00:05	  option -eva-remove-redundant-alarms set to true (default value).
+INFO	FRAMAC	00:05	  option -eva-domains set to 'cvalue,equality,gauges,octagon,symbolic-locations'.
+INFO	FRAMAC	00:05	  option -eva-split-return set to 'auto'.
+INFO	FRAMAC	00:05	  option -eva-equality-through-calls set to 'formals' (default value).
+INFO	FRAMAC	00:05	  option -eva-octagon-through-calls set to false (default value).
+INFO	FRAMAC	00:05	[eva] Splitting return states on:
+INFO	FRAMAC	00:05	  \return(seed48) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(calloc) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(malloc) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(realloc) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(reallocarray) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(getenv) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(bsearch) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(alloca) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(memchr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(memcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(mempcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(memmove) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(memset) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strchr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strchrnul) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strrchr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strpbrk) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strstr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strcasestr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strtok) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strtok_r) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strsep) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strerror) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strncpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(stpcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strcat) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strncat) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strdup) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strndup) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strsignal) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(Frama_C_nondet_ptr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__VERIFIER_nondet_int) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__builtin_alloca) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__builtin_memcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__builtin_memset) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__builtin_memmove) == 0 (auto)
+INFO	FRAMAC	00:05	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:05	[eva] Computing initial state
+INFO	FRAMAC	00:05	[eva] Initial state computed
+INFO	FRAMAC	00:05	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:05	  
+INFO	FRAMAC	00:05	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:05	  Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:05	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:05	  starting to merge loop iterations
+INFO	FRAMAC	00:05	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:23: Warning: 
+INFO	FRAMAC	00:05	  accessing uninitialized left-value. assert \initialized(&a[i]);
+INFO	FRAMAC	00:05	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:22: 
+INFO	FRAMAC	00:05	  starting to merge loop iterations
+INFO	FRAMAC	00:05	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:05	  accessing uninitialized left-value. assert \initialized(&b[i]);
+INFO	FRAMAC	00:05	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:25: 
+INFO	FRAMAC	00:05	  starting to merge loop iterations
+INFO	FRAMAC	00:05	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:05	  signed overflow. assert b[i] + i ≤ 2147483647;
+INFO	FRAMAC	00:05	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:30: Warning: 
+INFO	FRAMAC	00:05	  accessing uninitialized left-value. assert \initialized(&b[x]);
+INFO	FRAMAC	00:05	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:12: Warning: 
+INFO	FRAMAC	00:05	  signed overflow.
+INFO	FRAMAC	00:05	  assert (int)((long long)(-2147483648)) * (int)(-1) ≤ 2147483647;
+INFO	FRAMAC	00:05	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:29: 
+INFO	FRAMAC	00:05	  starting to merge loop iterations
+INFO	FRAMAC	00:05	[eva] done for function main
+INFO	FRAMAC	00:05	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:12: 
+INFO	FRAMAC	00:05	  assertion 'Eva,signed_overflow' got final status invalid.
+INFO	FRAMAC	00:05	[eva] ====== VALUES COMPUTED ======
+INFO	FRAMAC	00:05	[eva:final-states] Values at end of function reach_error:
+INFO	FRAMAC	00:05	  NON TERMINATING FUNCTION
+INFO	FRAMAC	00:05	[eva:final-states] Values at end of function __VERIFIER_assert:
+INFO	FRAMAC	00:05	  
+INFO	FRAMAC	00:05	[eva:final-states] Values at end of function main:
+INFO	FRAMAC	00:05	  a[0..159] ∈ {42}
+INFO	FRAMAC	00:05	   [160..99999] ∈ {42} or UNINITIALIZED
+INFO	FRAMAC	00:05	  b[0] ∈ {42}
+INFO	FRAMAC	00:05	   [1] ∈ {43}
+INFO	FRAMAC	00:05	   [2] ∈ {44}
+INFO	FRAMAC	00:05	   [3] ∈ {45}
+INFO	FRAMAC	00:05	   [4] ∈ {46}
+INFO	FRAMAC	00:05	   [5] ∈ {47}
+INFO	FRAMAC	00:05	   [6] ∈ {48}
+INFO	FRAMAC	00:05	   [7] ∈ {49}
+INFO	FRAMAC	00:05	   [8] ∈ {50}
+INFO	FRAMAC	00:05	   [9] ∈ {51}
+INFO	FRAMAC	00:05	   [10] ∈ {52}
+INFO	FRAMAC	00:05	   [11] ∈ {53}
+INFO	FRAMAC	00:05	   [12] ∈ {54}
+INFO	FRAMAC	00:05	   [13] ∈ {55}
+INFO	FRAMAC	00:05	   [14] ∈ {56}
+INFO	FRAMAC	00:05	   [15] ∈ {57}
+INFO	FRAMAC	00:05	   [16] ∈ {58}
+INFO	FRAMAC	00:05	   [17] ∈ {59}
+INFO	FRAMAC	00:05	   [18] ∈ {60}
+INFO	FRAMAC	00:05	   [19] ∈ {61}
+INFO	FRAMAC	00:05	   [20] ∈ {62}
+INFO	FRAMAC	00:05	   [21] ∈ {63}
+INFO	FRAMAC	00:05	   [22] ∈ {64}
+INFO	FRAMAC	00:05	   [23] ∈ {65}
+INFO	FRAMAC	00:05	   [24] ∈ {66}
+INFO	FRAMAC	00:05	   [25] ∈ {67}
+INFO	FRAMAC	00:05	   [26] ∈ {68}
+INFO	FRAMAC	00:05	   [27] ∈ {69}
+INFO	FRAMAC	00:05	   [28] ∈ {70}
+INFO	FRAMAC	00:05	   [29] ∈ {71}
+INFO	FRAMAC	00:05	   [30] ∈ {72}
+INFO	FRAMAC	00:05	   [31] ∈ {73}
+INFO	FRAMAC	00:05	   [32] ∈ {74}
+INFO	FRAMAC	00:05	   [33] ∈ {75}
+INFO	FRAMAC	00:05	   [34] ∈ {76}
+INFO	FRAMAC	00:05	   [35] ∈ {77}
+INFO	FRAMAC	00:05	   [36] ∈ {78}
+INFO	FRAMAC	00:05	   [37] ∈ {79}
+INFO	FRAMAC	00:05	   [38] ∈ {80}
+INFO	FRAMAC	00:05	   [39] ∈ {81}
+INFO	FRAMAC	00:05	   [40] ∈ {82}
+INFO	FRAMAC	00:05	   [41] ∈ {83}
+INFO	FRAMAC	00:05	   [42] ∈ {84}
+INFO	FRAMAC	00:05	   [43] ∈ {85}
+INFO	FRAMAC	00:05	   [44] ∈ {86}
+INFO	FRAMAC	00:05	   [45] ∈ {87}
+INFO	FRAMAC	00:05	   [46] ∈ {88}
+INFO	FRAMAC	00:05	   [47] ∈ {89}
+INFO	FRAMAC	00:05	   [48] ∈ {90}
+INFO	FRAMAC	00:05	   [49] ∈ {91}
+INFO	FRAMAC	00:05	   [50] ∈ {92}
+INFO	FRAMAC	00:05	   [51] ∈ {93}
+INFO	FRAMAC	00:05	   [52] ∈ {94}
+INFO	FRAMAC	00:05	   [53] ∈ {95}
+INFO	FRAMAC	00:05	   [54] ∈ {96}
+INFO	FRAMAC	00:05	   [55] ∈ {97}
+INFO	FRAMAC	00:05	   [56] ∈ {98}
+INFO	FRAMAC	00:05	   [57] ∈ {99}
+INFO	FRAMAC	00:05	   [58] ∈ {100}
+INFO	FRAMAC	00:05	   [59] ∈ {101}
+INFO	FRAMAC	00:05	   [60] ∈ {102}
+INFO	FRAMAC	00:05	   [61] ∈ {103}
+INFO	FRAMAC	00:05	   [62] ∈ {104}
+INFO	FRAMAC	00:05	   [63] ∈ {105}
+INFO	FRAMAC	00:05	   [64] ∈ {106}
+INFO	FRAMAC	00:05	   [65] ∈ {107}
+INFO	FRAMAC	00:05	   [66] ∈ {108}
+INFO	FRAMAC	00:05	   [67] ∈ {109}
+INFO	FRAMAC	00:05	   [68] ∈ {110}
+INFO	FRAMAC	00:05	   [69] ∈ {111}
+INFO	FRAMAC	00:05	   [70] ∈ {112}
+INFO	FRAMAC	00:05	   [71] ∈ {113}
+INFO	FRAMAC	00:05	   [72] ∈ {114}
+INFO	FRAMAC	00:05	   [73] ∈ {115}
+INFO	FRAMAC	00:05	   [74] ∈ {116}
+INFO	FRAMAC	00:05	   [75] ∈ {117}
+INFO	FRAMAC	00:05	   [76] ∈ {118}
+INFO	FRAMAC	00:05	   [77] ∈ {119}
+INFO	FRAMAC	00:05	   [78] ∈ {120}
+INFO	FRAMAC	00:05	   [79] ∈ {121}
+INFO	FRAMAC	00:05	   [80] ∈ {122}
+INFO	FRAMAC	00:05	   [81] ∈ {123}
+INFO	FRAMAC	00:05	   [82] ∈ {124}
+INFO	FRAMAC	00:05	   [83] ∈ {125}
+INFO	FRAMAC	00:05	   [84] ∈ {126}
+INFO	FRAMAC	00:05	   [85] ∈ {127}
+INFO	FRAMAC	00:05	   [86] ∈ {128}
+INFO	FRAMAC	00:05	   [87] ∈ {129}
+INFO	FRAMAC	00:05	   [88] ∈ {130}
+INFO	FRAMAC	00:05	   [89] ∈ {131}
+INFO	FRAMAC	00:05	   [90] ∈ {132}
+INFO	FRAMAC	00:05	   [91] ∈ {133}
+INFO	FRAMAC	00:05	   [92] ∈ {134}
+INFO	FRAMAC	00:05	   [93] ∈ {135}
+INFO	FRAMAC	00:05	   [94] ∈ {136}
+INFO	FRAMAC	00:05	   [95] ∈ {137}
+INFO	FRAMAC	00:05	   [96] ∈ {138}
+INFO	FRAMAC	00:05	   [97] ∈ {139}
+INFO	FRAMAC	00:05	   [98] ∈ {140}
+INFO	FRAMAC	00:05	   [99] ∈ {141}
+INFO	FRAMAC	00:05	   [100] ∈ {142}
+INFO	FRAMAC	00:05	   [101] ∈ {143}
+INFO	FRAMAC	00:05	   [102] ∈ {144}
+INFO	FRAMAC	00:05	   [103] ∈ {145}
+INFO	FRAMAC	00:05	   [104] ∈ {146}
+INFO	FRAMAC	00:05	   [105] ∈ {147}
+INFO	FRAMAC	00:05	   [106] ∈ {148}
+INFO	FRAMAC	00:05	   [107] ∈ {149}
+INFO	FRAMAC	00:05	   [108] ∈ {150}
+INFO	FRAMAC	00:05	   [109] ∈ {151}
+INFO	FRAMAC	00:05	   [110] ∈ {152}
+INFO	FRAMAC	00:05	   [111] ∈ {153}
+INFO	FRAMAC	00:05	   [112] ∈ {154}
+INFO	FRAMAC	00:05	   [113] ∈ {155}
+INFO	FRAMAC	00:05	   [114] ∈ {156}
+INFO	FRAMAC	00:05	   [115] ∈ {157}
+INFO	FRAMAC	00:05	   [116] ∈ {158}
+INFO	FRAMAC	00:05	   [117] ∈ {159}
+INFO	FRAMAC	00:05	   [118] ∈ {160}
+INFO	FRAMAC	00:05	   [119] ∈ {161}
+INFO	FRAMAC	00:05	   [120] ∈ {162}
+INFO	FRAMAC	00:05	   [121] ∈ {163}
+INFO	FRAMAC	00:05	   [122] ∈ {164}
+INFO	FRAMAC	00:05	   [123] ∈ {165}
+INFO	FRAMAC	00:05	   [124] ∈ {166}
+INFO	FRAMAC	00:05	   [125] ∈ {167}
+INFO	FRAMAC	00:05	   [126] ∈ {168}
+INFO	FRAMAC	00:05	   [127] ∈ {169}
+INFO	FRAMAC	00:05	   [128] ∈ {170}
+INFO	FRAMAC	00:05	   [129] ∈ {171}
+INFO	FRAMAC	00:05	   [130] ∈ {172}
+INFO	FRAMAC	00:05	   [131] ∈ {173}
+INFO	FRAMAC	00:05	   [132] ∈ {174}
+INFO	FRAMAC	00:05	   [133] ∈ {175}
+INFO	FRAMAC	00:05	   [134] ∈ {176}
+INFO	FRAMAC	00:05	   [135] ∈ {177}
+INFO	FRAMAC	00:05	   [136] ∈ {178}
+INFO	FRAMAC	00:05	   [137] ∈ {179}
+INFO	FRAMAC	00:05	   [138] ∈ {180}
+INFO	FRAMAC	00:05	   [139] ∈ {181}
+INFO	FRAMAC	00:05	   [140] ∈ {182}
+INFO	FRAMAC	00:05	   [141] ∈ {183}
+INFO	FRAMAC	00:05	   [142] ∈ {184}
+INFO	FRAMAC	00:05	   [143] ∈ {185}
+INFO	FRAMAC	00:05	   [144] ∈ {186}
+INFO	FRAMAC	00:05	   [145] ∈ {187}
+INFO	FRAMAC	00:05	   [146] ∈ {188}
+INFO	FRAMAC	00:05	   [147] ∈ {189}
+INFO	FRAMAC	00:05	   [148] ∈ {190}
+INFO	FRAMAC	00:05	   [149] ∈ {191}
+INFO	FRAMAC	00:05	   [150] ∈ {192}
+INFO	FRAMAC	00:05	   [151] ∈ {193}
+INFO	FRAMAC	00:05	   [152] ∈ {194}
+INFO	FRAMAC	00:05	   [153] ∈ {195}
+INFO	FRAMAC	00:05	   [154] ∈ {196}
+INFO	FRAMAC	00:05	   [155] ∈ {197}
+INFO	FRAMAC	00:05	   [156] ∈ {198}
+INFO	FRAMAC	00:05	   [157] ∈ {199}
+INFO	FRAMAC	00:05	   [158] ∈ {200}
+INFO	FRAMAC	00:05	   [159] ∈ {201}
+INFO	FRAMAC	00:05	   [160..99999] ∈ [42..2147483647] or UNINITIALIZED
+INFO	FRAMAC	00:05	  i ∈ {100000}
+INFO	FRAMAC	00:05	  x ∈ {100000}
+INFO	FRAMAC	00:05	  __retres ∈ {0}
+INFO	FRAMAC	00:05	[eva:summary] ====== ANALYSIS SUMMARY ======
+INFO	FRAMAC	00:05	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:05	  3 functions analyzed (out of 19): 15% coverage.
+INFO	FRAMAC	00:05	  In these functions, 35 statements reached (out of 38): 92% coverage.
+INFO	FRAMAC	00:05	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:05	  No errors or warnings raised during the analysis.
+INFO	FRAMAC	00:05	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:05	  5 alarms generated by the analysis:
+INFO	FRAMAC	00:05	       3 accesses to uninitialized left-values
+INFO	FRAMAC	00:05	       2 integer overflows
+INFO	FRAMAC	00:05	  1 of them is a sure alarm (invalid status).
+INFO	FRAMAC	00:05	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:05	  No logical properties have been reached by the analysis.
+INFO	FRAMAC	00:05	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:05	[rte:annot] annotating function __VERIFIER_nondet_bool
+INFO	FRAMAC	00:05	[rte:annot] annotating function __VERIFIER_nondet_char
+INFO	FRAMAC	00:05	[rte:annot] annotating function __VERIFIER_nondet_int
+INFO	FRAMAC	00:05	[rte:annot] annotating function __VERIFIER_nondet_long
+INFO	FRAMAC	00:05	[rte:annot] annotating function __VERIFIER_nondet_uchar
+INFO	FRAMAC	00:05	[rte:annot] annotating function __VERIFIER_nondet_uint
+INFO	FRAMAC	00:05	[rte:annot] annotating function __VERIFIER_nondet_ulong
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_alloca
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_huge_val
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_huge_valf
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_inff
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_memcpy
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_memmove
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_memset
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_nan
+INFO	FRAMAC	00:05	[rte:annot] annotating function __builtin_nanf
+INFO	FRAMAC	00:05	[report] Dumping properties in '/tmp/frama-sv-aplk_8ra/output/report.csv'
+INFO	WRAPPER	00:05	Executing Frama-C with command "/tmp/frama-sv-aplk_8ra/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 9 /tmp/frama-sv-aplk_8ra/output/program.c /tmp/frama-sv-aplk_8ra/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-aplk_8ra/output/report.csv"
+INFO	FRAMAC	00:06	[kernel] Parsing /tmp/frama-sv-aplk_8ra/output/program.c (with preprocessing)
+INFO	FRAMAC	00:06	[kernel] Parsing /tmp/frama-sv-aplk_8ra/harness.c (with preprocessing)
+INFO	FRAMAC	00:07	[eva] Option -eva-precision 9 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:07	  option -eva-min-loop-unroll set to 2.
+INFO	FRAMAC	00:07	  option -eva-auto-loop-unroll set to 512.
+INFO	FRAMAC	00:07	  option -eva-widening-delay set to 5.
+INFO	FRAMAC	00:07	  option -eva-partition-history set to 1.
+INFO	FRAMAC	00:07	  option -eva-slevel set to 1000.
+INFO	FRAMAC	00:07	  option -eva-ilevel set to 256.
+INFO	FRAMAC	00:07	  option -eva-plevel set to 700.
+INFO	FRAMAC	00:07	  option -eva-subdivide-non-linear set to 180.
+INFO	FRAMAC	00:07	  option -eva-remove-redundant-alarms set to true (default value).
+INFO	FRAMAC	00:07	  option -eva-domains set to 'cvalue,equality,gauges,octagon,symbolic-locations'.
+INFO	FRAMAC	00:07	  option -eva-split-return set to 'auto'.
+INFO	FRAMAC	00:07	  option -eva-equality-through-calls set to 'formals' (default value).
+INFO	FRAMAC	00:07	  option -eva-octagon-through-calls set to true.
+INFO	FRAMAC	00:07	[eva] Splitting return states on:
+INFO	FRAMAC	00:07	  \return(seed48) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(calloc) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(malloc) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(realloc) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(reallocarray) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(getenv) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(bsearch) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(alloca) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(memchr) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(memcpy) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(mempcpy) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(memmove) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(memset) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strchr) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strchrnul) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strrchr) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strpbrk) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strstr) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strcasestr) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strtok) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strtok_r) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strsep) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strerror) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strcpy) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strncpy) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(stpcpy) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strcat) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strncat) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strdup) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strndup) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(strsignal) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(Frama_C_nondet_ptr) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(__VERIFIER_nondet_int) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(__builtin_alloca) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(__builtin_memcpy) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(__builtin_memset) == 0 (auto)
+INFO	FRAMAC	00:07	  \return(__builtin_memmove) == 0 (auto)
+INFO	FRAMAC	00:07	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:07	[eva] Computing initial state
+INFO	FRAMAC	00:07	[eva] Initial state computed
+INFO	FRAMAC	00:07	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:07	  
+INFO	FRAMAC	00:07	[eva:loop-unroll:partial] /tmp/frama-sv-aplk_8ra/output/program.c:20: 
+INFO	FRAMAC	00:07	  loop not completely unrolled
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 200 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 300 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 400 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 500 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 600 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 700 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 800 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 900 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  Trace partitioning superposing up to 1000 states
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:07	  starting to merge loop iterations
+INFO	FRAMAC	00:07	[eva:loop-unroll:partial] /tmp/frama-sv-aplk_8ra/output/program.c:22: 
+INFO	FRAMAC	00:07	  loop not completely unrolled
+INFO	FRAMAC	00:07	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:23: Warning: 
+INFO	FRAMAC	00:07	  accessing uninitialized left-value. assert \initialized(&a[i]);
+INFO	FRAMAC	00:07	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:22: 
+INFO	FRAMAC	00:07	  starting to merge loop iterations
+INFO	FRAMAC	00:07	[eva:loop-unroll:partial] /tmp/frama-sv-aplk_8ra/output/program.c:25: 
+INFO	FRAMAC	00:07	  loop not completely unrolled
+INFO	FRAMAC	00:08	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:08	  accessing uninitialized left-value. assert \initialized(&b[i]);
+INFO	FRAMAC	00:08	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:25: 
+INFO	FRAMAC	00:08	  starting to merge loop iterations
+INFO	FRAMAC	00:08	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:08	  signed overflow. assert b[i] + i ≤ 2147483647;
+INFO	FRAMAC	00:08	[eva:loop-unroll:partial] /tmp/frama-sv-aplk_8ra/output/program.c:29: 
+INFO	FRAMAC	00:08	  loop not completely unrolled
+INFO	FRAMAC	00:08	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:30: Warning: 
+INFO	FRAMAC	00:08	  accessing uninitialized left-value. assert \initialized(&b[x]);
+INFO	FRAMAC	00:08	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:12: Warning: 
+INFO	FRAMAC	00:08	  signed overflow.
+INFO	FRAMAC	00:08	  assert (int)((long long)(-2147483648)) * (int)(-1) ≤ 2147483647;
+INFO	FRAMAC	00:08	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:29: 
+INFO	FRAMAC	00:08	  starting to merge loop iterations
+INFO	FRAMAC	00:13	[eva] done for function main
+INFO	FRAMAC	00:13	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:12: 
+INFO	FRAMAC	00:13	  assertion 'Eva,signed_overflow' got final status invalid.
+INFO	FRAMAC	00:13	[eva] ====== VALUES COMPUTED ======
+INFO	FRAMAC	00:13	[eva:final-states] Values at end of function reach_error:
+INFO	FRAMAC	00:13	  NON TERMINATING FUNCTION
+INFO	FRAMAC	00:13	[eva:final-states] Values at end of function __VERIFIER_assert:
+INFO	FRAMAC	00:13	  
+INFO	FRAMAC	00:13	[eva:final-states] Values at end of function main:
+INFO	FRAMAC	00:13	  a[0..999] ∈ {42}
+INFO	FRAMAC	00:13	   [1000..99999] ∈ {42} or UNINITIALIZED
+INFO	FRAMAC	00:13	  b[0] ∈ {42}
+INFO	FRAMAC	00:13	   [1] ∈ {43}
+INFO	FRAMAC	00:13	   [2] ∈ {44}
+INFO	FRAMAC	00:13	   [3] ∈ {45}
+INFO	FRAMAC	00:13	   [4] ∈ {46}
+INFO	FRAMAC	00:13	   [5] ∈ {47}
+INFO	FRAMAC	00:13	   [6] ∈ {48}
+INFO	FRAMAC	00:13	   [7] ∈ {49}
+INFO	FRAMAC	00:13	   [8] ∈ {50}
+INFO	FRAMAC	00:13	   [9] ∈ {51}
+INFO	FRAMAC	00:13	   [10] ∈ {52}
+INFO	FRAMAC	00:13	   [11] ∈ {53}
+INFO	FRAMAC	00:13	   [12] ∈ {54}
+INFO	FRAMAC	00:13	   [13] ∈ {55}
+INFO	FRAMAC	00:13	   [14] ∈ {56}
+INFO	FRAMAC	00:13	   [15] ∈ {57}
+INFO	FRAMAC	00:13	   [16] ∈ {58}
+INFO	FRAMAC	00:13	   [17] ∈ {59}
+INFO	FRAMAC	00:13	   [18] ∈ {60}
+INFO	FRAMAC	00:13	   [19] ∈ {61}
+INFO	FRAMAC	00:13	   [20] ∈ {62}
+INFO	FRAMAC	00:13	   [21] ∈ {63}
+INFO	FRAMAC	00:13	   [22] ∈ {64}
+INFO	FRAMAC	00:13	   [23] ∈ {65}
+INFO	FRAMAC	00:13	   [24] ∈ {66}
+INFO	FRAMAC	00:13	   [25] ∈ {67}
+INFO	FRAMAC	00:13	   [26] ∈ {68}
+INFO	FRAMAC	00:13	   [27] ∈ {69}
+INFO	FRAMAC	00:13	   [28] ∈ {70}
+INFO	FRAMAC	00:13	   [29] ∈ {71}
+INFO	FRAMAC	00:13	   [30] ∈ {72}
+INFO	FRAMAC	00:13	   [31] ∈ {73}
+INFO	FRAMAC	00:13	   [32] ∈ {74}
+INFO	FRAMAC	00:13	   [33] ∈ {75}
+INFO	FRAMAC	00:13	   [34] ∈ {76}
+INFO	FRAMAC	00:13	   [35] ∈ {77}
+INFO	FRAMAC	00:13	   [36] ∈ {78}
+INFO	FRAMAC	00:13	   [37] ∈ {79}
+INFO	FRAMAC	00:13	   [38] ∈ {80}
+INFO	FRAMAC	00:13	   [39] ∈ {81}
+INFO	FRAMAC	00:13	   [40] ∈ {82}
+INFO	FRAMAC	00:13	   [41] ∈ {83}
+INFO	FRAMAC	00:13	   [42] ∈ {84}
+INFO	FRAMAC	00:13	   [43] ∈ {85}
+INFO	FRAMAC	00:13	   [44] ∈ {86}
+INFO	FRAMAC	00:13	   [45] ∈ {87}
+INFO	FRAMAC	00:13	   [46] ∈ {88}
+INFO	FRAMAC	00:13	   [47] ∈ {89}
+INFO	FRAMAC	00:13	   [48] ∈ {90}
+INFO	FRAMAC	00:13	   [49] ∈ {91}
+INFO	FRAMAC	00:13	   [50] ∈ {92}
+INFO	FRAMAC	00:13	   [51] ∈ {93}
+INFO	FRAMAC	00:13	   [52] ∈ {94}
+INFO	FRAMAC	00:13	   [53] ∈ {95}
+INFO	FRAMAC	00:13	   [54] ∈ {96}
+INFO	FRAMAC	00:13	   [55] ∈ {97}
+INFO	FRAMAC	00:13	   [56] ∈ {98}
+INFO	FRAMAC	00:13	   [57] ∈ {99}
+INFO	FRAMAC	00:13	   [58] ∈ {100}
+INFO	FRAMAC	00:13	   [59] ∈ {101}
+INFO	FRAMAC	00:13	   [60] ∈ {102}
+INFO	FRAMAC	00:13	   [61] ∈ {103}
+INFO	FRAMAC	00:13	   [62] ∈ {104}
+INFO	FRAMAC	00:13	   [63] ∈ {105}
+INFO	FRAMAC	00:13	   [64] ∈ {106}
+INFO	FRAMAC	00:13	   [65] ∈ {107}
+INFO	FRAMAC	00:13	   [66] ∈ {108}
+INFO	FRAMAC	00:13	   [67] ∈ {109}
+INFO	FRAMAC	00:13	   [68] ∈ {110}
+INFO	FRAMAC	00:13	   [69] ∈ {111}
+INFO	FRAMAC	00:13	   [70] ∈ {112}
+INFO	FRAMAC	00:13	   [71] ∈ {113}
+INFO	FRAMAC	00:13	   [72] ∈ {114}
+INFO	FRAMAC	00:13	   [73] ∈ {115}
+INFO	FRAMAC	00:13	   [74] ∈ {116}
+INFO	FRAMAC	00:13	   [75] ∈ {117}
+INFO	FRAMAC	00:13	   [76] ∈ {118}
+INFO	FRAMAC	00:13	   [77] ∈ {119}
+INFO	FRAMAC	00:13	   [78] ∈ {120}
+INFO	FRAMAC	00:13	   [79] ∈ {121}
+INFO	FRAMAC	00:13	   [80] ∈ {122}
+INFO	FRAMAC	00:13	   [81] ∈ {123}
+INFO	FRAMAC	00:13	   [82] ∈ {124}
+INFO	FRAMAC	00:13	   [83] ∈ {125}
+INFO	FRAMAC	00:13	   [84] ∈ {126}
+INFO	FRAMAC	00:13	   [85] ∈ {127}
+INFO	FRAMAC	00:13	   [86] ∈ {128}
+INFO	FRAMAC	00:13	   [87] ∈ {129}
+INFO	FRAMAC	00:13	   [88] ∈ {130}
+INFO	FRAMAC	00:13	   [89] ∈ {131}
+INFO	FRAMAC	00:13	   [90] ∈ {132}
+INFO	FRAMAC	00:13	   [91] ∈ {133}
+INFO	FRAMAC	00:13	   [92] ∈ {134}
+INFO	FRAMAC	00:13	   [93] ∈ {135}
+INFO	FRAMAC	00:13	   [94] ∈ {136}
+INFO	FRAMAC	00:13	   [95] ∈ {137}
+INFO	FRAMAC	00:13	   [96] ∈ {138}
+INFO	FRAMAC	00:13	   [97] ∈ {139}
+INFO	FRAMAC	00:13	   [98] ∈ {140}
+INFO	FRAMAC	00:13	   [99] ∈ {141}
+INFO	FRAMAC	00:13	   [100] ∈ {142}
+INFO	FRAMAC	00:13	   [101] ∈ {143}
+INFO	FRAMAC	00:13	   [102] ∈ {144}
+INFO	FRAMAC	00:13	   [103] ∈ {145}
+INFO	FRAMAC	00:13	   [104] ∈ {146}
+INFO	FRAMAC	00:13	   [105] ∈ {147}
+INFO	FRAMAC	00:13	   [106] ∈ {148}
+INFO	FRAMAC	00:13	   [107] ∈ {149}
+INFO	FRAMAC	00:13	   [108] ∈ {150}
+INFO	FRAMAC	00:13	   [109] ∈ {151}
+INFO	FRAMAC	00:13	   [110] ∈ {152}
+INFO	FRAMAC	00:13	   [111] ∈ {153}
+INFO	FRAMAC	00:13	   [112] ∈ {154}
+INFO	FRAMAC	00:13	   [113] ∈ {155}
+INFO	FRAMAC	00:13	   [114] ∈ {156}
+INFO	FRAMAC	00:13	   [115] ∈ {157}
+INFO	FRAMAC	00:13	   [116] ∈ {158}
+INFO	FRAMAC	00:13	   [117] ∈ {159}
+INFO	FRAMAC	00:13	   [118] ∈ {160}
+INFO	FRAMAC	00:13	   [119] ∈ {161}
+INFO	FRAMAC	00:13	   [120] ∈ {162}
+INFO	FRAMAC	00:13	   [121] ∈ {163}
+INFO	FRAMAC	00:13	   [122] ∈ {164}
+INFO	FRAMAC	00:13	   [123] ∈ {165}
+INFO	FRAMAC	00:13	   [124] ∈ {166}
+INFO	FRAMAC	00:13	   [125] ∈ {167}
+INFO	FRAMAC	00:13	   [126] ∈ {168}
+INFO	FRAMAC	00:13	   [127] ∈ {169}
+INFO	FRAMAC	00:13	   [128] ∈ {170}
+INFO	FRAMAC	00:13	   [129] ∈ {171}
+INFO	FRAMAC	00:13	   [130] ∈ {172}
+INFO	FRAMAC	00:13	   [131] ∈ {173}
+INFO	FRAMAC	00:13	   [132] ∈ {174}
+INFO	FRAMAC	00:13	   [133] ∈ {175}
+INFO	FRAMAC	00:13	   [134] ∈ {176}
+INFO	FRAMAC	00:13	   [135] ∈ {177}
+INFO	FRAMAC	00:13	   [136] ∈ {178}
+INFO	FRAMAC	00:13	   [137] ∈ {179}
+INFO	FRAMAC	00:13	   [138] ∈ {180}
+INFO	FRAMAC	00:13	   [139] ∈ {181}
+INFO	FRAMAC	00:13	   [140] ∈ {182}
+INFO	FRAMAC	00:13	   [141] ∈ {183}
+INFO	FRAMAC	00:13	   [142] ∈ {184}
+INFO	FRAMAC	00:13	   [143] ∈ {185}
+INFO	FRAMAC	00:13	   [144] ∈ {186}
+INFO	FRAMAC	00:13	   [145] ∈ {187}
+INFO	FRAMAC	00:13	   [146] ∈ {188}
+INFO	FRAMAC	00:13	   [147] ∈ {189}
+INFO	FRAMAC	00:13	   [148] ∈ {190}
+INFO	FRAMAC	00:13	   [149] ∈ {191}
+INFO	FRAMAC	00:13	   [150] ∈ {192}
+INFO	FRAMAC	00:13	   [151] ∈ {193}
+INFO	FRAMAC	00:13	   [152] ∈ {194}
+INFO	FRAMAC	00:13	   [153] ∈ {195}
+INFO	FRAMAC	00:13	   [154] ∈ {196}
+INFO	FRAMAC	00:13	   [155] ∈ {197}
+INFO	FRAMAC	00:13	   [156] ∈ {198}
+INFO	FRAMAC	00:13	   [157] ∈ {199}
+INFO	FRAMAC	00:13	   [158] ∈ {200}
+INFO	FRAMAC	00:13	   [159] ∈ {201}
+INFO	FRAMAC	00:13	   [160] ∈ {202}
+INFO	FRAMAC	00:13	   [161] ∈ {203}
+INFO	FRAMAC	00:13	   [162] ∈ {204}
+INFO	FRAMAC	00:13	   [163] ∈ {205}
+INFO	FRAMAC	00:13	   [164] ∈ {206}
+INFO	FRAMAC	00:13	   [165] ∈ {207}
+INFO	FRAMAC	00:13	   [166] ∈ {208}
+INFO	FRAMAC	00:13	   [167] ∈ {209}
+INFO	FRAMAC	00:13	   [168] ∈ {210}
+INFO	FRAMAC	00:13	   [169] ∈ {211}
+INFO	FRAMAC	00:13	   [170] ∈ {212}
+INFO	FRAMAC	00:13	   [171] ∈ {213}
+INFO	FRAMAC	00:13	   [172] ∈ {214}
+INFO	FRAMAC	00:13	   [173] ∈ {215}
+INFO	FRAMAC	00:13	   [174] ∈ {216}
+INFO	FRAMAC	00:13	   [175] ∈ {217}
+INFO	FRAMAC	00:13	   [176] ∈ {218}
+INFO	FRAMAC	00:13	   [177] ∈ {219}
+INFO	FRAMAC	00:13	   [178] ∈ {220}
+INFO	FRAMAC	00:13	   [179] ∈ {221}
+INFO	FRAMAC	00:13	   [180] ∈ {222}
+INFO	FRAMAC	00:13	   [181] ∈ {223}
+INFO	FRAMAC	00:13	   [182] ∈ {224}
+INFO	FRAMAC	00:13	   [183] ∈ {225}
+INFO	FRAMAC	00:13	   [184] ∈ {226}
+INFO	FRAMAC	00:13	   [185] ∈ {227}
+INFO	FRAMAC	00:13	   [186] ∈ {228}
+INFO	FRAMAC	00:13	   [187] ∈ {229}
+INFO	FRAMAC	00:13	   [188] ∈ {230}
+INFO	FRAMAC	00:13	   [189] ∈ {231}
+INFO	FRAMAC	00:13	   [190] ∈ {232}
+INFO	FRAMAC	00:13	   [191] ∈ {233}
+INFO	FRAMAC	00:13	   [192] ∈ {234}
+INFO	FRAMAC	00:13	   [193] ∈ {235}
+INFO	FRAMAC	00:13	   [194] ∈ {236}
+INFO	FRAMAC	00:13	   [195] ∈ {237}
+INFO	FRAMAC	00:13	   [196] ∈ {238}
+INFO	FRAMAC	00:13	   [197] ∈ {239}
+INFO	FRAMAC	00:13	   [198] ∈ {240}
+INFO	FRAMAC	00:13	   [199] ∈ {241}
+INFO	FRAMAC	00:13	   [200] ∈ {242}
+INFO	FRAMAC	00:13	   [201] ∈ {243}
+INFO	FRAMAC	00:13	   [202] ∈ {244}
+INFO	FRAMAC	00:13	   [203] ∈ {245}
+INFO	FRAMAC	00:13	   [204] ∈ {246}
+INFO	FRAMAC	00:13	   [205] ∈ {247}
+INFO	FRAMAC	00:13	   [206] ∈ {248}
+INFO	FRAMAC	00:13	   [207] ∈ {249}
+INFO	FRAMAC	00:13	   [208] ∈ {250}
+INFO	FRAMAC	00:13	   [209] ∈ {251}
+INFO	FRAMAC	00:13	   [210] ∈ {252}
+INFO	FRAMAC	00:13	   [211] ∈ {253}
+INFO	FRAMAC	00:13	   [212] ∈ {254}
+INFO	FRAMAC	00:13	   [213] ∈ {255}
+INFO	FRAMAC	00:13	   [214] ∈ {256}
+INFO	FRAMAC	00:13	   [215] ∈ {257}
+INFO	FRAMAC	00:13	   [216] ∈ {258}
+INFO	FRAMAC	00:13	   [217] ∈ {259}
+INFO	FRAMAC	00:13	   [218] ∈ {260}
+INFO	FRAMAC	00:13	   [219] ∈ {261}
+INFO	FRAMAC	00:13	   [220] ∈ {262}
+INFO	FRAMAC	00:13	   [221] ∈ {263}
+INFO	FRAMAC	00:13	   [222] ∈ {264}
+INFO	FRAMAC	00:13	   [223] ∈ {265}
+INFO	FRAMAC	00:13	   [224] ∈ {266}
+INFO	FRAMAC	00:13	   [225] ∈ {267}
+INFO	FRAMAC	00:13	   [226] ∈ {268}
+INFO	FRAMAC	00:13	   [227] ∈ {269}
+INFO	FRAMAC	00:13	   [228] ∈ {270}
+INFO	FRAMAC	00:13	   [229] ∈ {271}
+INFO	FRAMAC	00:13	   [230] ∈ {272}
+INFO	FRAMAC	00:13	   [231] ∈ {273}
+INFO	FRAMAC	00:13	   [232] ∈ {274}
+INFO	FRAMAC	00:13	   [233] ∈ {275}
+INFO	FRAMAC	00:13	   [234] ∈ {276}
+INFO	FRAMAC	00:13	   [235] ∈ {277}
+INFO	FRAMAC	00:13	   [236] ∈ {278}
+INFO	FRAMAC	00:13	   [237] ∈ {279}
+INFO	FRAMAC	00:13	   [238] ∈ {280}
+INFO	FRAMAC	00:13	   [239] ∈ {281}
+INFO	FRAMAC	00:13	   [240] ∈ {282}
+INFO	FRAMAC	00:13	   [241] ∈ {283}
+INFO	FRAMAC	00:13	   [242] ∈ {284}
+INFO	FRAMAC	00:13	   [243] ∈ {285}
+INFO	FRAMAC	00:13	   [244] ∈ {286}
+INFO	FRAMAC	00:13	   [245] ∈ {287}
+INFO	FRAMAC	00:13	   [246] ∈ {288}
+INFO	FRAMAC	00:13	   [247] ∈ {289}
+INFO	FRAMAC	00:13	   [248] ∈ {290}
+INFO	FRAMAC	00:13	   [249] ∈ {291}
+INFO	FRAMAC	00:13	   [250] ∈ {292}
+INFO	FRAMAC	00:13	   [251] ∈ {293}
+INFO	FRAMAC	00:13	   [252] ∈ {294}
+INFO	FRAMAC	00:13	   [253] ∈ {295}
+INFO	FRAMAC	00:13	   [254] ∈ {296}
+INFO	FRAMAC	00:13	   [255] ∈ {297}
+INFO	FRAMAC	00:13	   [256] ∈ {298}
+INFO	FRAMAC	00:13	   [257] ∈ {299}
+INFO	FRAMAC	00:13	   [258] ∈ {300}
+INFO	FRAMAC	00:13	   [259] ∈ {301}
+INFO	FRAMAC	00:13	   [260] ∈ {302}
+INFO	FRAMAC	00:13	   [261] ∈ {303}
+INFO	FRAMAC	00:13	   [262] ∈ {304}
+INFO	FRAMAC	00:13	   [263] ∈ {305}
+INFO	FRAMAC	00:13	   [264] ∈ {306}
+INFO	FRAMAC	00:13	   [265] ∈ {307}
+INFO	FRAMAC	00:13	   [266] ∈ {308}
+INFO	FRAMAC	00:13	   [267] ∈ {309}
+INFO	FRAMAC	00:13	   [268] ∈ {310}
+INFO	FRAMAC	00:13	   [269] ∈ {311}
+INFO	FRAMAC	00:13	   [270] ∈ {312}
+INFO	FRAMAC	00:13	   [271] ∈ {313}
+INFO	FRAMAC	00:13	   [272] ∈ {314}
+INFO	FRAMAC	00:13	   [273] ∈ {315}
+INFO	FRAMAC	00:13	   [274] ∈ {316}
+INFO	FRAMAC	00:13	   [275] ∈ {317}
+INFO	FRAMAC	00:13	   [276] ∈ {318}
+INFO	FRAMAC	00:13	   [277] ∈ {319}
+INFO	FRAMAC	00:13	   [278] ∈ {320}
+INFO	FRAMAC	00:13	   [279] ∈ {321}
+INFO	FRAMAC	00:13	   [280] ∈ {322}
+INFO	FRAMAC	00:13	   [281] ∈ {323}
+INFO	FRAMAC	00:13	   [282] ∈ {324}
+INFO	FRAMAC	00:13	   [283] ∈ {325}
+INFO	FRAMAC	00:13	   [284] ∈ {326}
+INFO	FRAMAC	00:13	   [285] ∈ {327}
+INFO	FRAMAC	00:13	   [286] ∈ {328}
+INFO	FRAMAC	00:13	   [287] ∈ {329}
+INFO	FRAMAC	00:13	   [288] ∈ {330}
+INFO	FRAMAC	00:13	   [289] ∈ {331}
+INFO	FRAMAC	00:13	   [290] ∈ {332}
+INFO	FRAMAC	00:13	   [291] ∈ {333}
+INFO	FRAMAC	00:13	   [292] ∈ {334}
+INFO	FRAMAC	00:13	   [293] ∈ {335}
+INFO	FRAMAC	00:13	   [294] ∈ {336}
+INFO	FRAMAC	00:13	   [295] ∈ {337}
+INFO	FRAMAC	00:13	   [296] ∈ {338}
+INFO	FRAMAC	00:13	   [297] ∈ {339}
+INFO	FRAMAC	00:13	   [298] ∈ {340}
+INFO	FRAMAC	00:13	   [299] ∈ {341}
+INFO	FRAMAC	00:13	   [300] ∈ {342}
+INFO	FRAMAC	00:13	   [301] ∈ {343}
+INFO	FRAMAC	00:13	   [302] ∈ {344}
+INFO	FRAMAC	00:13	   [303] ∈ {345}
+INFO	FRAMAC	00:13	   [304] ∈ {346}
+INFO	FRAMAC	00:13	   [305] ∈ {347}
+INFO	FRAMAC	00:13	   [306] ∈ {348}
+INFO	FRAMAC	00:13	   [307] ∈ {349}
+INFO	FRAMAC	00:13	   [308] ∈ {350}
+INFO	FRAMAC	00:13	   [309] ∈ {351}
+INFO	FRAMAC	00:13	   [310] ∈ {352}
+INFO	FRAMAC	00:13	   [311] ∈ {353}
+INFO	FRAMAC	00:13	   [312] ∈ {354}
+INFO	FRAMAC	00:13	   [313] ∈ {355}
+INFO	FRAMAC	00:13	   [314] ∈ {356}
+INFO	FRAMAC	00:13	   [315] ∈ {357}
+INFO	FRAMAC	00:13	   [316] ∈ {358}
+INFO	FRAMAC	00:13	   [317] ∈ {359}
+INFO	FRAMAC	00:13	   [318] ∈ {360}
+INFO	FRAMAC	00:13	   [319] ∈ {361}
+INFO	FRAMAC	00:13	   [320] ∈ {362}
+INFO	FRAMAC	00:13	   [321] ∈ {363}
+INFO	FRAMAC	00:13	   [322] ∈ {364}
+INFO	FRAMAC	00:13	   [323] ∈ {365}
+INFO	FRAMAC	00:13	   [324] ∈ {366}
+INFO	FRAMAC	00:13	   [325] ∈ {367}
+INFO	FRAMAC	00:13	   [326] ∈ {368}
+INFO	FRAMAC	00:13	   [327] ∈ {369}
+INFO	FRAMAC	00:13	   [328] ∈ {370}
+INFO	FRAMAC	00:13	   [329] ∈ {371}
+INFO	FRAMAC	00:13	   [330] ∈ {372}
+INFO	FRAMAC	00:13	   [331] ∈ {373}
+INFO	FRAMAC	00:13	   [332] ∈ {374}
+INFO	FRAMAC	00:13	   [333] ∈ {375}
+INFO	FRAMAC	00:13	   [334] ∈ {376}
+INFO	FRAMAC	00:13	   [335] ∈ {377}
+INFO	FRAMAC	00:13	   [336] ∈ {378}
+INFO	FRAMAC	00:13	   [337] ∈ {379}
+INFO	FRAMAC	00:13	   [338] ∈ {380}
+INFO	FRAMAC	00:13	   [339] ∈ {381}
+INFO	FRAMAC	00:13	   [340] ∈ {382}
+INFO	FRAMAC	00:13	   [341] ∈ {383}
+INFO	FRAMAC	00:13	   [342] ∈ {384}
+INFO	FRAMAC	00:13	   [343] ∈ {385}
+INFO	FRAMAC	00:13	   [344] ∈ {386}
+INFO	FRAMAC	00:13	   [345] ∈ {387}
+INFO	FRAMAC	00:13	   [346] ∈ {388}
+INFO	FRAMAC	00:13	   [347] ∈ {389}
+INFO	FRAMAC	00:13	   [348] ∈ {390}
+INFO	FRAMAC	00:13	   [349] ∈ {391}
+INFO	FRAMAC	00:13	   [350] ∈ {392}
+INFO	FRAMAC	00:13	   [351] ∈ {393}
+INFO	FRAMAC	00:13	   [352] ∈ {394}
+INFO	FRAMAC	00:13	   [353] ∈ {395}
+INFO	FRAMAC	00:13	   [354] ∈ {396}
+INFO	FRAMAC	00:13	   [355] ∈ {397}
+INFO	FRAMAC	00:13	   [356] ∈ {398}
+INFO	FRAMAC	00:13	   [357] ∈ {399}
+INFO	FRAMAC	00:13	   [358] ∈ {400}
+INFO	FRAMAC	00:13	   [359] ∈ {401}
+INFO	FRAMAC	00:13	   [360] ∈ {402}
+INFO	FRAMAC	00:13	   [361] ∈ {403}
+INFO	FRAMAC	00:13	   [362] ∈ {404}
+INFO	FRAMAC	00:13	   [363] ∈ {405}
+INFO	FRAMAC	00:13	   [364] ∈ {406}
+INFO	FRAMAC	00:13	   [365] ∈ {407}
+INFO	FRAMAC	00:13	   [366] ∈ {408}
+INFO	FRAMAC	00:13	   [367] ∈ {409}
+INFO	FRAMAC	00:13	   [368] ∈ {410}
+INFO	FRAMAC	00:13	   [369] ∈ {411}
+INFO	FRAMAC	00:13	   [370] ∈ {412}
+INFO	FRAMAC	00:13	   [371] ∈ {413}
+INFO	FRAMAC	00:13	   [372] ∈ {414}
+INFO	FRAMAC	00:13	   [373] ∈ {415}
+INFO	FRAMAC	00:13	   [374] ∈ {416}
+INFO	FRAMAC	00:13	   [375] ∈ {417}
+INFO	FRAMAC	00:13	   [376] ∈ {418}
+INFO	FRAMAC	00:13	   [377] ∈ {419}
+INFO	FRAMAC	00:13	   [378] ∈ {420}
+INFO	FRAMAC	00:13	   [379] ∈ {421}
+INFO	FRAMAC	00:13	   [380] ∈ {422}
+INFO	FRAMAC	00:13	   [381] ∈ {423}
+INFO	FRAMAC	00:13	   [382] ∈ {424}
+INFO	FRAMAC	00:13	   [383] ∈ {425}
+INFO	FRAMAC	00:13	   [384] ∈ {426}
+INFO	FRAMAC	00:13	   [385] ∈ {427}
+INFO	FRAMAC	00:13	   [386] ∈ {428}
+INFO	FRAMAC	00:13	   [387] ∈ {429}
+INFO	FRAMAC	00:13	   [388] ∈ {430}
+INFO	FRAMAC	00:13	   [389] ∈ {431}
+INFO	FRAMAC	00:13	   [390] ∈ {432}
+INFO	FRAMAC	00:13	   [391] ∈ {433}
+INFO	FRAMAC	00:13	   [392] ∈ {434}
+INFO	FRAMAC	00:13	   [393] ∈ {435}
+INFO	FRAMAC	00:13	   [394] ∈ {436}
+INFO	FRAMAC	00:13	   [395] ∈ {437}
+INFO	FRAMAC	00:13	   [396] ∈ {438}
+INFO	FRAMAC	00:13	   [397] ∈ {439}
+INFO	FRAMAC	00:13	   [398] ∈ {440}
+INFO	FRAMAC	00:13	   [399] ∈ {441}
+INFO	FRAMAC	00:13	   [400] ∈ {442}
+INFO	FRAMAC	00:13	   [401] ∈ {443}
+INFO	FRAMAC	00:13	   [402] ∈ {444}
+INFO	FRAMAC	00:13	   [403] ∈ {445}
+INFO	FRAMAC	00:13	   [404] ∈ {446}
+INFO	FRAMAC	00:13	   [405] ∈ {447}
+INFO	FRAMAC	00:13	   [406] ∈ {448}
+INFO	FRAMAC	00:13	   [407] ∈ {449}
+INFO	FRAMAC	00:13	   [408] ∈ {450}
+INFO	FRAMAC	00:13	   [409] ∈ {451}
+INFO	FRAMAC	00:13	   [410] ∈ {452}
+INFO	FRAMAC	00:13	   [411] ∈ {453}
+INFO	FRAMAC	00:13	   [412] ∈ {454}
+INFO	FRAMAC	00:13	   [413] ∈ {455}
+INFO	FRAMAC	00:13	   [414] ∈ {456}
+INFO	FRAMAC	00:13	   [415] ∈ {457}
+INFO	FRAMAC	00:13	   [416] ∈ {458}
+INFO	FRAMAC	00:13	   [417] ∈ {459}
+INFO	FRAMAC	00:13	   [418] ∈ {460}
+INFO	FRAMAC	00:13	   [419] ∈ {461}
+INFO	FRAMAC	00:13	   [420] ∈ {462}
+INFO	FRAMAC	00:13	   [421] ∈ {463}
+INFO	FRAMAC	00:13	   [422] ∈ {464}
+INFO	FRAMAC	00:13	   [423] ∈ {465}
+INFO	FRAMAC	00:13	   [424] ∈ {466}
+INFO	FRAMAC	00:13	   [425] ∈ {467}
+INFO	FRAMAC	00:13	   [426] ∈ {468}
+INFO	FRAMAC	00:13	   [427] ∈ {469}
+INFO	FRAMAC	00:13	   [428] ∈ {470}
+INFO	FRAMAC	00:13	   [429] ∈ {471}
+INFO	FRAMAC	00:13	   [430] ∈ {472}
+INFO	FRAMAC	00:13	   [431] ∈ {473}
+INFO	FRAMAC	00:13	   [432] ∈ {474}
+INFO	FRAMAC	00:13	   [433] ∈ {475}
+INFO	FRAMAC	00:13	   [434] ∈ {476}
+INFO	FRAMAC	00:13	   [435] ∈ {477}
+INFO	FRAMAC	00:13	   [436] ∈ {478}
+INFO	FRAMAC	00:13	   [437] ∈ {479}
+INFO	FRAMAC	00:13	   [438] ∈ {480}
+INFO	FRAMAC	00:13	   [439] ∈ {481}
+INFO	FRAMAC	00:13	   [440] ∈ {482}
+INFO	FRAMAC	00:13	   [441] ∈ {483}
+INFO	FRAMAC	00:13	   [442] ∈ {484}
+INFO	FRAMAC	00:13	   [443] ∈ {485}
+INFO	FRAMAC	00:13	   [444] ∈ {486}
+INFO	FRAMAC	00:13	   [445] ∈ {487}
+INFO	FRAMAC	00:13	   [446] ∈ {488}
+INFO	FRAMAC	00:13	   [447] ∈ {489}
+INFO	FRAMAC	00:13	   [448] ∈ {490}
+INFO	FRAMAC	00:13	   [449] ∈ {491}
+INFO	FRAMAC	00:13	   [450] ∈ {492}
+INFO	FRAMAC	00:13	   [451] ∈ {493}
+INFO	FRAMAC	00:13	   [452] ∈ {494}
+INFO	FRAMAC	00:13	   [453] ∈ {495}
+INFO	FRAMAC	00:13	   [454] ∈ {496}
+INFO	FRAMAC	00:13	   [455] ∈ {497}
+INFO	FRAMAC	00:13	   [456] ∈ {498}
+INFO	FRAMAC	00:13	   [457] ∈ {499}
+INFO	FRAMAC	00:13	   [458] ∈ {500}
+INFO	FRAMAC	00:13	   [459] ∈ {501}
+INFO	FRAMAC	00:13	   [460] ∈ {502}
+INFO	FRAMAC	00:13	   [461] ∈ {503}
+INFO	FRAMAC	00:13	   [462] ∈ {504}
+INFO	FRAMAC	00:13	   [463] ∈ {505}
+INFO	FRAMAC	00:13	   [464] ∈ {506}
+INFO	FRAMAC	00:13	   [465] ∈ {507}
+INFO	FRAMAC	00:13	   [466] ∈ {508}
+INFO	FRAMAC	00:13	   [467] ∈ {509}
+INFO	FRAMAC	00:13	   [468] ∈ {510}
+INFO	FRAMAC	00:13	   [469] ∈ {511}
+INFO	FRAMAC	00:13	   [470] ∈ {512}
+INFO	FRAMAC	00:13	   [471] ∈ {513}
+INFO	FRAMAC	00:13	   [472] ∈ {514}
+INFO	FRAMAC	00:13	   [473] ∈ {515}
+INFO	FRAMAC	00:13	   [474] ∈ {516}
+INFO	FRAMAC	00:13	   [475] ∈ {517}
+INFO	FRAMAC	00:13	   [476] ∈ {518}
+INFO	FRAMAC	00:13	   [477] ∈ {519}
+INFO	FRAMAC	00:13	   [478] ∈ {520}
+INFO	FRAMAC	00:13	   [479] ∈ {521}
+INFO	FRAMAC	00:13	   [480] ∈ {522}
+INFO	FRAMAC	00:13	   [481] ∈ {523}
+INFO	FRAMAC	00:13	   [482] ∈ {524}
+INFO	FRAMAC	00:13	   [483] ∈ {525}
+INFO	FRAMAC	00:13	   [484] ∈ {526}
+INFO	FRAMAC	00:13	   [485] ∈ {527}
+INFO	FRAMAC	00:13	   [486] ∈ {528}
+INFO	FRAMAC	00:13	   [487] ∈ {529}
+INFO	FRAMAC	00:13	   [488] ∈ {530}
+INFO	FRAMAC	00:13	   [489] ∈ {531}
+INFO	FRAMAC	00:13	   [490] ∈ {532}
+INFO	FRAMAC	00:13	   [491] ∈ {533}
+INFO	FRAMAC	00:13	   [492] ∈ {534}
+INFO	FRAMAC	00:13	   [493] ∈ {535}
+INFO	FRAMAC	00:13	   [494] ∈ {536}
+INFO	FRAMAC	00:13	   [495] ∈ {537}
+INFO	FRAMAC	00:13	   [496] ∈ {538}
+INFO	FRAMAC	00:13	   [497] ∈ {539}
+INFO	FRAMAC	00:13	   [498] ∈ {540}
+INFO	FRAMAC	00:13	   [499] ∈ {541}
+INFO	FRAMAC	00:13	   [500] ∈ {542}
+INFO	FRAMAC	00:13	   [501] ∈ {543}
+INFO	FRAMAC	00:13	   [502] ∈ {544}
+INFO	FRAMAC	00:13	   [503] ∈ {545}
+INFO	FRAMAC	00:13	   [504] ∈ {546}
+INFO	FRAMAC	00:13	   [505] ∈ {547}
+INFO	FRAMAC	00:13	   [506] ∈ {548}
+INFO	FRAMAC	00:13	   [507] ∈ {549}
+INFO	FRAMAC	00:13	   [508] ∈ {550}
+INFO	FRAMAC	00:13	   [509] ∈ {551}
+INFO	FRAMAC	00:13	   [510] ∈ {552}
+INFO	FRAMAC	00:13	   [511] ∈ {553}
+INFO	FRAMAC	00:13	   [512] ∈ {554}
+INFO	FRAMAC	00:13	   [513] ∈ {555}
+INFO	FRAMAC	00:13	   [514] ∈ {556}
+INFO	FRAMAC	00:13	   [515] ∈ {557}
+INFO	FRAMAC	00:13	   [516] ∈ {558}
+INFO	FRAMAC	00:13	   [517] ∈ {559}
+INFO	FRAMAC	00:13	   [518] ∈ {560}
+INFO	FRAMAC	00:13	   [519] ∈ {561}
+INFO	FRAMAC	00:13	   [520] ∈ {562}
+INFO	FRAMAC	00:13	   [521] ∈ {563}
+INFO	FRAMAC	00:13	   [522] ∈ {564}
+INFO	FRAMAC	00:13	   [523] ∈ {565}
+INFO	FRAMAC	00:13	   [524] ∈ {566}
+INFO	FRAMAC	00:13	   [525] ∈ {567}
+INFO	FRAMAC	00:13	   [526] ∈ {568}
+INFO	FRAMAC	00:13	   [527] ∈ {569}
+INFO	FRAMAC	00:13	   [528] ∈ {570}
+INFO	FRAMAC	00:13	   [529] ∈ {571}
+INFO	FRAMAC	00:13	   [530] ∈ {572}
+INFO	FRAMAC	00:13	   [531] ∈ {573}
+INFO	FRAMAC	00:13	   [532] ∈ {574}
+INFO	FRAMAC	00:13	   [533] ∈ {575}
+INFO	FRAMAC	00:13	   [534] ∈ {576}
+INFO	FRAMAC	00:13	   [535] ∈ {577}
+INFO	FRAMAC	00:13	   [536] ∈ {578}
+INFO	FRAMAC	00:13	   [537] ∈ {579}
+INFO	FRAMAC	00:13	   [538] ∈ {580}
+INFO	FRAMAC	00:13	   [539] ∈ {581}
+INFO	FRAMAC	00:13	   [540] ∈ {582}
+INFO	FRAMAC	00:13	   [541] ∈ {583}
+INFO	FRAMAC	00:13	   [542] ∈ {584}
+INFO	FRAMAC	00:13	   [543] ∈ {585}
+INFO	FRAMAC	00:13	   [544] ∈ {586}
+INFO	FRAMAC	00:13	   [545] ∈ {587}
+INFO	FRAMAC	00:13	   [546] ∈ {588}
+INFO	FRAMAC	00:13	   [547] ∈ {589}
+INFO	FRAMAC	00:13	   [548] ∈ {590}
+INFO	FRAMAC	00:13	   [549] ∈ {591}
+INFO	FRAMAC	00:13	   [550] ∈ {592}
+INFO	FRAMAC	00:13	   [551] ∈ {593}
+INFO	FRAMAC	00:13	   [552] ∈ {594}
+INFO	FRAMAC	00:13	   [553] ∈ {595}
+INFO	FRAMAC	00:13	   [554] ∈ {596}
+INFO	FRAMAC	00:13	   [555] ∈ {597}
+INFO	FRAMAC	00:13	   [556] ∈ {598}
+INFO	FRAMAC	00:13	   [557] ∈ {599}
+INFO	FRAMAC	00:13	   [558] ∈ {600}
+INFO	FRAMAC	00:13	   [559] ∈ {601}
+INFO	FRAMAC	00:13	   [560] ∈ {602}
+INFO	FRAMAC	00:13	   [561] ∈ {603}
+INFO	FRAMAC	00:13	   [562] ∈ {604}
+INFO	FRAMAC	00:13	   [563] ∈ {605}
+INFO	FRAMAC	00:13	   [564] ∈ {606}
+INFO	FRAMAC	00:13	   [565] ∈ {607}
+INFO	FRAMAC	00:13	   [566] ∈ {608}
+INFO	FRAMAC	00:13	   [567] ∈ {609}
+INFO	FRAMAC	00:13	   [568] ∈ {610}
+INFO	FRAMAC	00:13	   [569] ∈ {611}
+INFO	FRAMAC	00:13	   [570] ∈ {612}
+INFO	FRAMAC	00:13	   [571] ∈ {613}
+INFO	FRAMAC	00:13	   [572] ∈ {614}
+INFO	FRAMAC	00:13	   [573] ∈ {615}
+INFO	FRAMAC	00:13	   [574] ∈ {616}
+INFO	FRAMAC	00:13	   [575] ∈ {617}
+INFO	FRAMAC	00:13	   [576] ∈ {618}
+INFO	FRAMAC	00:13	   [577] ∈ {619}
+INFO	FRAMAC	00:13	   [578] ∈ {620}
+INFO	FRAMAC	00:13	   [579] ∈ {621}
+INFO	FRAMAC	00:13	   [580] ∈ {622}
+INFO	FRAMAC	00:13	   [581] ∈ {623}
+INFO	FRAMAC	00:13	   [582] ∈ {624}
+INFO	FRAMAC	00:13	   [583] ∈ {625}
+INFO	FRAMAC	00:13	   [584] ∈ {626}
+INFO	FRAMAC	00:13	   [585] ∈ {627}
+INFO	FRAMAC	00:13	   [586] ∈ {628}
+INFO	FRAMAC	00:13	   [587] ∈ {629}
+INFO	FRAMAC	00:13	   [588] ∈ {630}
+INFO	FRAMAC	00:13	   [589] ∈ {631}
+INFO	FRAMAC	00:13	   [590] ∈ {632}
+INFO	FRAMAC	00:13	   [591] ∈ {633}
+INFO	FRAMAC	00:13	   [592] ∈ {634}
+INFO	FRAMAC	00:13	   [593] ∈ {635}
+INFO	FRAMAC	00:13	   [594] ∈ {636}
+INFO	FRAMAC	00:13	   [595] ∈ {637}
+INFO	FRAMAC	00:13	   [596] ∈ {638}
+INFO	FRAMAC	00:13	   [597] ∈ {639}
+INFO	FRAMAC	00:13	   [598] ∈ {640}
+INFO	FRAMAC	00:13	   [599] ∈ {641}
+INFO	FRAMAC	00:13	   [600] ∈ {642}
+INFO	FRAMAC	00:13	   [601] ∈ {643}
+INFO	FRAMAC	00:13	   [602] ∈ {644}
+INFO	FRAMAC	00:13	   [603] ∈ {645}
+INFO	FRAMAC	00:13	   [604] ∈ {646}
+INFO	FRAMAC	00:13	   [605] ∈ {647}
+INFO	FRAMAC	00:13	   [606] ∈ {648}
+INFO	FRAMAC	00:13	   [607] ∈ {649}
+INFO	FRAMAC	00:13	   [608] ∈ {650}
+INFO	FRAMAC	00:13	   [609] ∈ {651}
+INFO	FRAMAC	00:13	   [610] ∈ {652}
+INFO	FRAMAC	00:13	   [611] ∈ {653}
+INFO	FRAMAC	00:13	   [612] ∈ {654}
+INFO	FRAMAC	00:13	   [613] ∈ {655}
+INFO	FRAMAC	00:13	   [614] ∈ {656}
+INFO	FRAMAC	00:13	   [615] ∈ {657}
+INFO	FRAMAC	00:13	   [616] ∈ {658}
+INFO	FRAMAC	00:13	   [617] ∈ {659}
+INFO	FRAMAC	00:13	   [618] ∈ {660}
+INFO	FRAMAC	00:13	   [619] ∈ {661}
+INFO	FRAMAC	00:13	   [620] ∈ {662}
+INFO	FRAMAC	00:13	   [621] ∈ {663}
+INFO	FRAMAC	00:13	   [622] ∈ {664}
+INFO	FRAMAC	00:13	   [623] ∈ {665}
+INFO	FRAMAC	00:13	   [624] ∈ {666}
+INFO	FRAMAC	00:13	   [625] ∈ {667}
+INFO	FRAMAC	00:13	   [626] ∈ {668}
+INFO	FRAMAC	00:13	   [627] ∈ {669}
+INFO	FRAMAC	00:13	   [628] ∈ {670}
+INFO	FRAMAC	00:13	   [629] ∈ {671}
+INFO	FRAMAC	00:13	   [630] ∈ {672}
+INFO	FRAMAC	00:13	   [631] ∈ {673}
+INFO	FRAMAC	00:13	   [632] ∈ {674}
+INFO	FRAMAC	00:13	   [633] ∈ {675}
+INFO	FRAMAC	00:13	   [634] ∈ {676}
+INFO	FRAMAC	00:13	   [635] ∈ {677}
+INFO	FRAMAC	00:13	   [636] ∈ {678}
+INFO	FRAMAC	00:13	   [637] ∈ {679}
+INFO	FRAMAC	00:13	   [638] ∈ {680}
+INFO	FRAMAC	00:13	   [639] ∈ {681}
+INFO	FRAMAC	00:13	   [640] ∈ {682}
+INFO	FRAMAC	00:13	   [641] ∈ {683}
+INFO	FRAMAC	00:13	   [642] ∈ {684}
+INFO	FRAMAC	00:13	   [643] ∈ {685}
+INFO	FRAMAC	00:13	   [644] ∈ {686}
+INFO	FRAMAC	00:13	   [645] ∈ {687}
+INFO	FRAMAC	00:13	   [646] ∈ {688}
+INFO	FRAMAC	00:13	   [647] ∈ {689}
+INFO	FRAMAC	00:13	   [648] ∈ {690}
+INFO	FRAMAC	00:13	   [649] ∈ {691}
+INFO	FRAMAC	00:13	   [650] ∈ {692}
+INFO	FRAMAC	00:13	   [651] ∈ {693}
+INFO	FRAMAC	00:13	   [652] ∈ {694}
+INFO	FRAMAC	00:13	   [653] ∈ {695}
+INFO	FRAMAC	00:13	   [654] ∈ {696}
+INFO	FRAMAC	00:13	   [655] ∈ {697}
+INFO	FRAMAC	00:13	   [656] ∈ {698}
+INFO	FRAMAC	00:13	   [657] ∈ {699}
+INFO	FRAMAC	00:13	   [658] ∈ {700}
+INFO	FRAMAC	00:13	   [659] ∈ {701}
+INFO	FRAMAC	00:13	   [660] ∈ {702}
+INFO	FRAMAC	00:13	   [661] ∈ {703}
+INFO	FRAMAC	00:13	   [662] ∈ {704}
+INFO	FRAMAC	00:13	   [663] ∈ {705}
+INFO	FRAMAC	00:13	   [664] ∈ {706}
+INFO	FRAMAC	00:13	   [665] ∈ {707}
+INFO	FRAMAC	00:13	   [666] ∈ {708}
+INFO	FRAMAC	00:13	   [667] ∈ {709}
+INFO	FRAMAC	00:13	   [668] ∈ {710}
+INFO	FRAMAC	00:13	   [669] ∈ {711}
+INFO	FRAMAC	00:13	   [670] ∈ {712}
+INFO	FRAMAC	00:13	   [671] ∈ {713}
+INFO	FRAMAC	00:13	   [672] ∈ {714}
+INFO	FRAMAC	00:13	   [673] ∈ {715}
+INFO	FRAMAC	00:13	   [674] ∈ {716}
+INFO	FRAMAC	00:13	   [675] ∈ {717}
+INFO	FRAMAC	00:13	   [676] ∈ {718}
+INFO	FRAMAC	00:13	   [677] ∈ {719}
+INFO	FRAMAC	00:13	   [678] ∈ {720}
+INFO	FRAMAC	00:13	   [679] ∈ {721}
+INFO	FRAMAC	00:13	   [680] ∈ {722}
+INFO	FRAMAC	00:13	   [681] ∈ {723}
+INFO	FRAMAC	00:13	   [682] ∈ {724}
+INFO	FRAMAC	00:13	   [683] ∈ {725}
+INFO	FRAMAC	00:13	   [684] ∈ {726}
+INFO	FRAMAC	00:13	   [685] ∈ {727}
+INFO	FRAMAC	00:13	   [686] ∈ {728}
+INFO	FRAMAC	00:13	   [687] ∈ {729}
+INFO	FRAMAC	00:13	   [688] ∈ {730}
+INFO	FRAMAC	00:13	   [689] ∈ {731}
+INFO	FRAMAC	00:13	   [690] ∈ {732}
+INFO	FRAMAC	00:13	   [691] ∈ {733}
+INFO	FRAMAC	00:13	   [692] ∈ {734}
+INFO	FRAMAC	00:13	   [693] ∈ {735}
+INFO	FRAMAC	00:13	   [694] ∈ {736}
+INFO	FRAMAC	00:13	   [695] ∈ {737}
+INFO	FRAMAC	00:13	   [696] ∈ {738}
+INFO	FRAMAC	00:13	   [697] ∈ {739}
+INFO	FRAMAC	00:13	   [698] ∈ {740}
+INFO	FRAMAC	00:13	   [699] ∈ {741}
+INFO	FRAMAC	00:13	   [700] ∈ {742}
+INFO	FRAMAC	00:13	   [701] ∈ {743}
+INFO	FRAMAC	00:13	   [702] ∈ {744}
+INFO	FRAMAC	00:13	   [703] ∈ {745}
+INFO	FRAMAC	00:13	   [704] ∈ {746}
+INFO	FRAMAC	00:13	   [705] ∈ {747}
+INFO	FRAMAC	00:13	   [706] ∈ {748}
+INFO	FRAMAC	00:13	   [707] ∈ {749}
+INFO	FRAMAC	00:13	   [708] ∈ {750}
+INFO	FRAMAC	00:13	   [709] ∈ {751}
+INFO	FRAMAC	00:13	   [710] ∈ {752}
+INFO	FRAMAC	00:13	   [711] ∈ {753}
+INFO	FRAMAC	00:13	   [712] ∈ {754}
+INFO	FRAMAC	00:13	   [713] ∈ {755}
+INFO	FRAMAC	00:13	   [714] ∈ {756}
+INFO	FRAMAC	00:13	   [715] ∈ {757}
+INFO	FRAMAC	00:13	   [716] ∈ {758}
+INFO	FRAMAC	00:13	   [717] ∈ {759}
+INFO	FRAMAC	00:13	   [718] ∈ {760}
+INFO	FRAMAC	00:13	   [719] ∈ {761}
+INFO	FRAMAC	00:13	   [720] ∈ {762}
+INFO	FRAMAC	00:13	   [721] ∈ {763}
+INFO	FRAMAC	00:13	   [722] ∈ {764}
+INFO	FRAMAC	00:13	   [723] ∈ {765}
+INFO	FRAMAC	00:13	   [724] ∈ {766}
+INFO	FRAMAC	00:13	   [725] ∈ {767}
+INFO	FRAMAC	00:13	   [726] ∈ {768}
+INFO	FRAMAC	00:13	   [727] ∈ {769}
+INFO	FRAMAC	00:13	   [728] ∈ {770}
+INFO	FRAMAC	00:13	   [729] ∈ {771}
+INFO	FRAMAC	00:13	   [730] ∈ {772}
+INFO	FRAMAC	00:13	   [731] ∈ {773}
+INFO	FRAMAC	00:13	   [732] ∈ {774}
+INFO	FRAMAC	00:13	   [733] ∈ {775}
+INFO	FRAMAC	00:13	   [734] ∈ {776}
+INFO	FRAMAC	00:13	   [735] ∈ {777}
+INFO	FRAMAC	00:13	   [736] ∈ {778}
+INFO	FRAMAC	00:13	   [737] ∈ {779}
+INFO	FRAMAC	00:13	   [738] ∈ {780}
+INFO	FRAMAC	00:13	   [739] ∈ {781}
+INFO	FRAMAC	00:13	   [740] ∈ {782}
+INFO	FRAMAC	00:13	   [741] ∈ {783}
+INFO	FRAMAC	00:13	   [742] ∈ {784}
+INFO	FRAMAC	00:13	   [743] ∈ {785}
+INFO	FRAMAC	00:13	   [744] ∈ {786}
+INFO	FRAMAC	00:13	   [745] ∈ {787}
+INFO	FRAMAC	00:13	   [746] ∈ {788}
+INFO	FRAMAC	00:13	   [747] ∈ {789}
+INFO	FRAMAC	00:13	   [748] ∈ {790}
+INFO	FRAMAC	00:13	   [749] ∈ {791}
+INFO	FRAMAC	00:13	   [750] ∈ {792}
+INFO	FRAMAC	00:13	   [751] ∈ {793}
+INFO	FRAMAC	00:13	   [752] ∈ {794}
+INFO	FRAMAC	00:13	   [753] ∈ {795}
+INFO	FRAMAC	00:13	   [754] ∈ {796}
+INFO	FRAMAC	00:13	   [755] ∈ {797}
+INFO	FRAMAC	00:13	   [756] ∈ {798}
+INFO	FRAMAC	00:13	   [757] ∈ {799}
+INFO	FRAMAC	00:13	   [758] ∈ {800}
+INFO	FRAMAC	00:13	   [759] ∈ {801}
+INFO	FRAMAC	00:13	   [760] ∈ {802}
+INFO	FRAMAC	00:13	   [761] ∈ {803}
+INFO	FRAMAC	00:13	   [762] ∈ {804}
+INFO	FRAMAC	00:13	   [763] ∈ {805}
+INFO	FRAMAC	00:13	   [764] ∈ {806}
+INFO	FRAMAC	00:13	   [765] ∈ {807}
+INFO	FRAMAC	00:13	   [766] ∈ {808}
+INFO	FRAMAC	00:13	   [767] ∈ {809}
+INFO	FRAMAC	00:13	   [768] ∈ {810}
+INFO	FRAMAC	00:13	   [769] ∈ {811}
+INFO	FRAMAC	00:13	   [770] ∈ {812}
+INFO	FRAMAC	00:13	   [771] ∈ {813}
+INFO	FRAMAC	00:13	   [772] ∈ {814}
+INFO	FRAMAC	00:13	   [773] ∈ {815}
+INFO	FRAMAC	00:13	   [774] ∈ {816}
+INFO	FRAMAC	00:13	   [775] ∈ {817}
+INFO	FRAMAC	00:13	   [776] ∈ {818}
+INFO	FRAMAC	00:13	   [777] ∈ {819}
+INFO	FRAMAC	00:13	   [778] ∈ {820}
+INFO	FRAMAC	00:13	   [779] ∈ {821}
+INFO	FRAMAC	00:13	   [780] ∈ {822}
+INFO	FRAMAC	00:13	   [781] ∈ {823}
+INFO	FRAMAC	00:13	   [782] ∈ {824}
+INFO	FRAMAC	00:13	   [783] ∈ {825}
+INFO	FRAMAC	00:13	   [784] ∈ {826}
+INFO	FRAMAC	00:13	   [785] ∈ {827}
+INFO	FRAMAC	00:13	   [786] ∈ {828}
+INFO	FRAMAC	00:13	   [787] ∈ {829}
+INFO	FRAMAC	00:13	   [788] ∈ {830}
+INFO	FRAMAC	00:13	   [789] ∈ {831}
+INFO	FRAMAC	00:13	   [790] ∈ {832}
+INFO	FRAMAC	00:13	   [791] ∈ {833}
+INFO	FRAMAC	00:13	   [792] ∈ {834}
+INFO	FRAMAC	00:13	   [793] ∈ {835}
+INFO	FRAMAC	00:13	   [794] ∈ {836}
+INFO	FRAMAC	00:13	   [795] ∈ {837}
+INFO	FRAMAC	00:13	   [796] ∈ {838}
+INFO	FRAMAC	00:13	   [797] ∈ {839}
+INFO	FRAMAC	00:13	   [798] ∈ {840}
+INFO	FRAMAC	00:13	   [799] ∈ {841}
+INFO	FRAMAC	00:13	   [800] ∈ {842}
+INFO	FRAMAC	00:13	   [801] ∈ {843}
+INFO	FRAMAC	00:13	   [802] ∈ {844}
+INFO	FRAMAC	00:13	   [803] ∈ {845}
+INFO	FRAMAC	00:13	   [804] ∈ {846}
+INFO	FRAMAC	00:13	   [805] ∈ {847}
+INFO	FRAMAC	00:13	   [806] ∈ {848}
+INFO	FRAMAC	00:13	   [807] ∈ {849}
+INFO	FRAMAC	00:13	   [808] ∈ {850}
+INFO	FRAMAC	00:13	   [809] ∈ {851}
+INFO	FRAMAC	00:13	   [810] ∈ {852}
+INFO	FRAMAC	00:13	   [811] ∈ {853}
+INFO	FRAMAC	00:13	   [812] ∈ {854}
+INFO	FRAMAC	00:13	   [813] ∈ {855}
+INFO	FRAMAC	00:13	   [814] ∈ {856}
+INFO	FRAMAC	00:13	   [815] ∈ {857}
+INFO	FRAMAC	00:13	   [816] ∈ {858}
+INFO	FRAMAC	00:13	   [817] ∈ {859}
+INFO	FRAMAC	00:13	   [818] ∈ {860}
+INFO	FRAMAC	00:13	   [819] ∈ {861}
+INFO	FRAMAC	00:13	   [820] ∈ {862}
+INFO	FRAMAC	00:13	   [821] ∈ {863}
+INFO	FRAMAC	00:13	   [822] ∈ {864}
+INFO	FRAMAC	00:13	   [823] ∈ {865}
+INFO	FRAMAC	00:13	   [824] ∈ {866}
+INFO	FRAMAC	00:13	   [825] ∈ {867}
+INFO	FRAMAC	00:13	   [826] ∈ {868}
+INFO	FRAMAC	00:13	   [827] ∈ {869}
+INFO	FRAMAC	00:13	   [828] ∈ {870}
+INFO	FRAMAC	00:13	   [829] ∈ {871}
+INFO	FRAMAC	00:13	   [830] ∈ {872}
+INFO	FRAMAC	00:13	   [831] ∈ {873}
+INFO	FRAMAC	00:13	   [832] ∈ {874}
+INFO	FRAMAC	00:13	   [833] ∈ {875}
+INFO	FRAMAC	00:13	   [834] ∈ {876}
+INFO	FRAMAC	00:13	   [835] ∈ {877}
+INFO	FRAMAC	00:13	   [836] ∈ {878}
+INFO	FRAMAC	00:13	   [837] ∈ {879}
+INFO	FRAMAC	00:13	   [838] ∈ {880}
+INFO	FRAMAC	00:13	   [839] ∈ {881}
+INFO	FRAMAC	00:13	   [840] ∈ {882}
+INFO	FRAMAC	00:13	   [841] ∈ {883}
+INFO	FRAMAC	00:13	   [842] ∈ {884}
+INFO	FRAMAC	00:13	   [843] ∈ {885}
+INFO	FRAMAC	00:13	   [844] ∈ {886}
+INFO	FRAMAC	00:13	   [845] ∈ {887}
+INFO	FRAMAC	00:13	   [846] ∈ {888}
+INFO	FRAMAC	00:13	   [847] ∈ {889}
+INFO	FRAMAC	00:13	   [848] ∈ {890}
+INFO	FRAMAC	00:13	   [849] ∈ {891}
+INFO	FRAMAC	00:13	   [850] ∈ {892}
+INFO	FRAMAC	00:13	   [851] ∈ {893}
+INFO	FRAMAC	00:13	   [852] ∈ {894}
+INFO	FRAMAC	00:13	   [853] ∈ {895}
+INFO	FRAMAC	00:13	   [854] ∈ {896}
+INFO	FRAMAC	00:13	   [855] ∈ {897}
+INFO	FRAMAC	00:13	   [856] ∈ {898}
+INFO	FRAMAC	00:13	   [857] ∈ {899}
+INFO	FRAMAC	00:13	   [858] ∈ {900}
+INFO	FRAMAC	00:13	   [859] ∈ {901}
+INFO	FRAMAC	00:13	   [860] ∈ {902}
+INFO	FRAMAC	00:13	   [861] ∈ {903}
+INFO	FRAMAC	00:13	   [862] ∈ {904}
+INFO	FRAMAC	00:13	   [863] ∈ {905}
+INFO	FRAMAC	00:13	   [864] ∈ {906}
+INFO	FRAMAC	00:13	   [865] ∈ {907}
+INFO	FRAMAC	00:13	   [866] ∈ {908}
+INFO	FRAMAC	00:13	   [867] ∈ {909}
+INFO	FRAMAC	00:13	   [868] ∈ {910}
+INFO	FRAMAC	00:13	   [869] ∈ {911}
+INFO	FRAMAC	00:13	   [870] ∈ {912}
+INFO	FRAMAC	00:13	   [871] ∈ {913}
+INFO	FRAMAC	00:13	   [872] ∈ {914}
+INFO	FRAMAC	00:13	   [873] ∈ {915}
+INFO	FRAMAC	00:13	   [874] ∈ {916}
+INFO	FRAMAC	00:13	   [875] ∈ {917}
+INFO	FRAMAC	00:13	   [876] ∈ {918}
+INFO	FRAMAC	00:13	   [877] ∈ {919}
+INFO	FRAMAC	00:13	   [878] ∈ {920}
+INFO	FRAMAC	00:13	   [879] ∈ {921}
+INFO	FRAMAC	00:13	   [880] ∈ {922}
+INFO	FRAMAC	00:13	   [881] ∈ {923}
+INFO	FRAMAC	00:13	   [882] ∈ {924}
+INFO	FRAMAC	00:13	   [883] ∈ {925}
+INFO	FRAMAC	00:13	   [884] ∈ {926}
+INFO	FRAMAC	00:13	   [885] ∈ {927}
+INFO	FRAMAC	00:13	   [886] ∈ {928}
+INFO	FRAMAC	00:13	   [887] ∈ {929}
+INFO	FRAMAC	00:13	   [888] ∈ {930}
+INFO	FRAMAC	00:13	   [889] ∈ {931}
+INFO	FRAMAC	00:13	   [890] ∈ {932}
+INFO	FRAMAC	00:13	   [891] ∈ {933}
+INFO	FRAMAC	00:13	   [892] ∈ {934}
+INFO	FRAMAC	00:13	   [893] ∈ {935}
+INFO	FRAMAC	00:13	   [894] ∈ {936}
+INFO	FRAMAC	00:13	   [895] ∈ {937}
+INFO	FRAMAC	00:13	   [896] ∈ {938}
+INFO	FRAMAC	00:13	   [897] ∈ {939}
+INFO	FRAMAC	00:13	   [898] ∈ {940}
+INFO	FRAMAC	00:13	   [899] ∈ {941}
+INFO	FRAMAC	00:13	   [900] ∈ {942}
+INFO	FRAMAC	00:13	   [901] ∈ {943}
+INFO	FRAMAC	00:13	   [902] ∈ {944}
+INFO	FRAMAC	00:13	   [903] ∈ {945}
+INFO	FRAMAC	00:13	   [904] ∈ {946}
+INFO	FRAMAC	00:13	   [905] ∈ {947}
+INFO	FRAMAC	00:13	   [906] ∈ {948}
+INFO	FRAMAC	00:13	   [907] ∈ {949}
+INFO	FRAMAC	00:13	   [908] ∈ {950}
+INFO	FRAMAC	00:13	   [909] ∈ {951}
+INFO	FRAMAC	00:13	   [910] ∈ {952}
+INFO	FRAMAC	00:13	   [911] ∈ {953}
+INFO	FRAMAC	00:13	   [912] ∈ {954}
+INFO	FRAMAC	00:13	   [913] ∈ {955}
+INFO	FRAMAC	00:13	   [914] ∈ {956}
+INFO	FRAMAC	00:13	   [915] ∈ {957}
+INFO	FRAMAC	00:13	   [916] ∈ {958}
+INFO	FRAMAC	00:13	   [917] ∈ {959}
+INFO	FRAMAC	00:13	   [918] ∈ {960}
+INFO	FRAMAC	00:13	   [919] ∈ {961}
+INFO	FRAMAC	00:13	   [920] ∈ {962}
+INFO	FRAMAC	00:13	   [921] ∈ {963}
+INFO	FRAMAC	00:13	   [922] ∈ {964}
+INFO	FRAMAC	00:13	   [923] ∈ {965}
+INFO	FRAMAC	00:13	   [924] ∈ {966}
+INFO	FRAMAC	00:13	   [925] ∈ {967}
+INFO	FRAMAC	00:13	   [926] ∈ {968}
+INFO	FRAMAC	00:13	   [927] ∈ {969}
+INFO	FRAMAC	00:13	   [928] ∈ {970}
+INFO	FRAMAC	00:13	   [929] ∈ {971}
+INFO	FRAMAC	00:13	   [930] ∈ {972}
+INFO	FRAMAC	00:13	   [931] ∈ {973}
+INFO	FRAMAC	00:13	   [932] ∈ {974}
+INFO	FRAMAC	00:13	   [933] ∈ {975}
+INFO	FRAMAC	00:13	   [934] ∈ {976}
+INFO	FRAMAC	00:13	   [935] ∈ {977}
+INFO	FRAMAC	00:13	   [936] ∈ {978}
+INFO	FRAMAC	00:13	   [937] ∈ {979}
+INFO	FRAMAC	00:13	   [938] ∈ {980}
+INFO	FRAMAC	00:13	   [939] ∈ {981}
+INFO	FRAMAC	00:13	   [940] ∈ {982}
+INFO	FRAMAC	00:13	   [941] ∈ {983}
+INFO	FRAMAC	00:13	   [942] ∈ {984}
+INFO	FRAMAC	00:13	   [943] ∈ {985}
+INFO	FRAMAC	00:13	   [944] ∈ {986}
+INFO	FRAMAC	00:13	   [945] ∈ {987}
+INFO	FRAMAC	00:13	   [946] ∈ {988}
+INFO	FRAMAC	00:13	   [947] ∈ {989}
+INFO	FRAMAC	00:13	   [948] ∈ {990}
+INFO	FRAMAC	00:13	   [949] ∈ {991}
+INFO	FRAMAC	00:13	   [950] ∈ {992}
+INFO	FRAMAC	00:13	   [951] ∈ {993}
+INFO	FRAMAC	00:13	   [952] ∈ {994}
+INFO	FRAMAC	00:13	   [953] ∈ {995}
+INFO	FRAMAC	00:13	   [954] ∈ {996}
+INFO	FRAMAC	00:13	   [955] ∈ {997}
+INFO	FRAMAC	00:13	   [956] ∈ {998}
+INFO	FRAMAC	00:13	   [957] ∈ {999}
+INFO	FRAMAC	00:13	   [958] ∈ {1000}
+INFO	FRAMAC	00:13	   [959] ∈ {1001}
+INFO	FRAMAC	00:13	   [960] ∈ {1002}
+INFO	FRAMAC	00:13	   [961] ∈ {1003}
+INFO	FRAMAC	00:13	   [962] ∈ {1004}
+INFO	FRAMAC	00:13	   [963] ∈ {1005}
+INFO	FRAMAC	00:13	   [964] ∈ {1006}
+INFO	FRAMAC	00:13	   [965] ∈ {1007}
+INFO	FRAMAC	00:13	   [966] ∈ {1008}
+INFO	FRAMAC	00:13	   [967] ∈ {1009}
+INFO	FRAMAC	00:13	   [968] ∈ {1010}
+INFO	FRAMAC	00:13	   [969] ∈ {1011}
+INFO	FRAMAC	00:13	   [970] ∈ {1012}
+INFO	FRAMAC	00:13	   [971] ∈ {1013}
+INFO	FRAMAC	00:13	   [972] ∈ {1014}
+INFO	FRAMAC	00:13	   [973] ∈ {1015}
+INFO	FRAMAC	00:13	   [974] ∈ {1016}
+INFO	FRAMAC	00:13	   [975] ∈ {1017}
+INFO	FRAMAC	00:13	   [976] ∈ {1018}
+INFO	FRAMAC	00:13	   [977] ∈ {1019}
+INFO	FRAMAC	00:13	   [978] ∈ {1020}
+INFO	FRAMAC	00:13	   [979] ∈ {1021}
+INFO	FRAMAC	00:13	   [980] ∈ {1022}
+INFO	FRAMAC	00:13	   [981] ∈ {1023}
+INFO	FRAMAC	00:13	   [982] ∈ {1024}
+INFO	FRAMAC	00:13	   [983] ∈ {1025}
+INFO	FRAMAC	00:13	   [984] ∈ {1026}
+INFO	FRAMAC	00:13	   [985] ∈ {1027}
+INFO	FRAMAC	00:13	   [986] ∈ {1028}
+INFO	FRAMAC	00:13	   [987] ∈ {1029}
+INFO	FRAMAC	00:13	   [988] ∈ {1030}
+INFO	FRAMAC	00:13	   [989] ∈ {1031}
+INFO	FRAMAC	00:13	   [990] ∈ {1032}
+INFO	FRAMAC	00:13	   [991] ∈ {1033}
+INFO	FRAMAC	00:13	   [992] ∈ {1034}
+INFO	FRAMAC	00:13	   [993] ∈ {1035}
+INFO	FRAMAC	00:13	   [994] ∈ {1036}
+INFO	FRAMAC	00:13	   [995] ∈ {1037}
+INFO	FRAMAC	00:13	   [996] ∈ {1038}
+INFO	FRAMAC	00:13	   [997] ∈ {1039}
+INFO	FRAMAC	00:13	   [998] ∈ {1040}
+INFO	FRAMAC	00:13	   [999] ∈ {1041}
+INFO	FRAMAC	00:13	   [1000..99999] ∈ [42..2147483647] or UNINITIALIZED
+INFO	FRAMAC	00:13	  i ∈ {100000}
+INFO	FRAMAC	00:13	  x ∈ {100000}
+INFO	FRAMAC	00:13	  __retres ∈ {0}
+INFO	FRAMAC	00:13	[eva:summary] ====== ANALYSIS SUMMARY ======
+INFO	FRAMAC	00:13	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:13	  3 functions analyzed (out of 19): 15% coverage.
+INFO	FRAMAC	00:13	  In these functions, 35 statements reached (out of 38): 92% coverage.
+INFO	FRAMAC	00:13	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:13	  No errors or warnings raised during the analysis.
+INFO	FRAMAC	00:13	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:13	  5 alarms generated by the analysis:
+INFO	FRAMAC	00:13	       3 accesses to uninitialized left-values
+INFO	FRAMAC	00:13	       2 integer overflows
+INFO	FRAMAC	00:13	  1 of them is a sure alarm (invalid status).
+INFO	FRAMAC	00:13	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:13	  No logical properties have been reached by the analysis.
+INFO	FRAMAC	00:13	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:13	[rte:annot] annotating function __VERIFIER_nondet_bool
+INFO	FRAMAC	00:13	[rte:annot] annotating function __VERIFIER_nondet_char
+INFO	FRAMAC	00:13	[rte:annot] annotating function __VERIFIER_nondet_int
+INFO	FRAMAC	00:13	[rte:annot] annotating function __VERIFIER_nondet_long
+INFO	FRAMAC	00:13	[rte:annot] annotating function __VERIFIER_nondet_uchar
+INFO	FRAMAC	00:13	[rte:annot] annotating function __VERIFIER_nondet_uint
+INFO	FRAMAC	00:13	[rte:annot] annotating function __VERIFIER_nondet_ulong
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_alloca
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_huge_val
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_huge_valf
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_inff
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_memcpy
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_memmove
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_memset
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_nan
+INFO	FRAMAC	00:13	[rte:annot] annotating function __builtin_nanf
+INFO	FRAMAC	00:13	[report] Dumping properties in '/tmp/frama-sv-aplk_8ra/output/report.csv'
+INFO	WRAPPER	00:13	Executing Frama-C with command "/tmp/frama-sv-aplk_8ra/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 11 /tmp/frama-sv-aplk_8ra/output/program.c /tmp/frama-sv-aplk_8ra/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-aplk_8ra/output/report.csv"
+INFO	FRAMAC	00:14	[kernel] Parsing /tmp/frama-sv-aplk_8ra/output/program.c (with preprocessing)
+INFO	FRAMAC	00:14	[kernel] Parsing /tmp/frama-sv-aplk_8ra/harness.c (with preprocessing)
+INFO	FRAMAC	00:15	[eva] Option -eva-precision 11 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:15	  option -eva-min-loop-unroll set to 4.
+INFO	FRAMAC	00:15	  option -eva-auto-loop-unroll set to 1024.
+INFO	FRAMAC	00:15	  option -eva-widening-delay set to 6.
+INFO	FRAMAC	00:15	  option -eva-partition-history set to 2.
+INFO	FRAMAC	00:15	  option -eva-slevel set to 5000.
+INFO	FRAMAC	00:15	  option -eva-ilevel set to 256.
+INFO	FRAMAC	00:15	  option -eva-plevel set to 2000.
+INFO	FRAMAC	00:15	  option -eva-subdivide-non-linear set to 220.
+INFO	FRAMAC	00:15	  option -eva-remove-redundant-alarms set to true (default value).
+INFO	FRAMAC	00:15	  option -eva-domains set to 'cvalue,equality,gauges,octagon,symbolic-locations'.
+INFO	FRAMAC	00:15	  option -eva-split-return set to 'auto'.
+INFO	FRAMAC	00:15	  option -eva-equality-through-calls set to 'formals' (default value).
+INFO	FRAMAC	00:15	  option -eva-octagon-through-calls set to true.
+INFO	FRAMAC	00:15	[eva] Splitting return states on:
+INFO	FRAMAC	00:15	  \return(seed48) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(calloc) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(malloc) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(realloc) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(reallocarray) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(getenv) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(bsearch) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(alloca) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(memchr) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(memcpy) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(mempcpy) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(memmove) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(memset) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strchr) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strchrnul) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strrchr) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strpbrk) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strstr) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strcasestr) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strtok) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strtok_r) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strsep) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strerror) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strcpy) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strncpy) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(stpcpy) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strcat) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strncat) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strdup) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strndup) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(strsignal) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(Frama_C_nondet_ptr) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(__VERIFIER_nondet_int) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(__builtin_alloca) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(__builtin_memcpy) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(__builtin_memset) == 0 (auto)
+INFO	FRAMAC	00:15	  \return(__builtin_memmove) == 0 (auto)
+INFO	FRAMAC	00:15	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:15	[eva] Computing initial state
+INFO	FRAMAC	00:15	[eva] Initial state computed
+INFO	FRAMAC	00:15	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:15	  
+INFO	FRAMAC	00:15	[eva:loop-unroll:partial] /tmp/frama-sv-aplk_8ra/output/program.c:20: 
+INFO	FRAMAC	00:15	  loop not completely unrolled
+INFO	FRAMAC	00:15	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:15	  Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:15	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:15	  Trace partitioning superposing up to 200 states
+INFO	FRAMAC	00:15	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:15	  Trace partitioning superposing up to 300 states
+INFO	FRAMAC	00:15	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:15	  Trace partitioning superposing up to 400 states
+INFO	FRAMAC	00:15	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:15	  Trace partitioning superposing up to 500 states
+INFO	FRAMAC	00:15	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:15	  Trace partitioning superposing up to 600 states
+INFO	FRAMAC	00:15	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:15	  Trace partitioning superposing up to 700 states
+INFO	FRAMAC	00:15	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:15	  Trace partitioning superposing up to 800 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 900 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1000 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1100 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1200 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1300 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1400 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1500 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1600 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1700 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1800 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 1900 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2000 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2100 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2200 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2300 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2400 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2500 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2600 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2700 states
+INFO	FRAMAC	00:16	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:16	  Trace partitioning superposing up to 2800 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 2900 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3000 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3100 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3200 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3300 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3400 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3500 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3600 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3700 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3800 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 3900 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 4000 states
+INFO	FRAMAC	00:17	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:17	  Trace partitioning superposing up to 4100 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 4200 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 4300 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 4400 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 4500 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 4600 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 4700 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 4800 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 4900 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  Trace partitioning superposing up to 5000 states
+INFO	FRAMAC	00:18	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:18: 
+INFO	FRAMAC	00:18	  starting to merge loop iterations
+INFO	FRAMAC	00:18	[eva:loop-unroll:partial] /tmp/frama-sv-aplk_8ra/output/program.c:22: 
+INFO	FRAMAC	00:18	  loop not completely unrolled
+INFO	FRAMAC	00:21	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:23: Warning: 
+INFO	FRAMAC	00:21	  accessing uninitialized left-value. assert \initialized(&a[i]);
+INFO	FRAMAC	00:21	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:22: 
+INFO	FRAMAC	00:21	  starting to merge loop iterations
+INFO	FRAMAC	00:22	[eva:loop-unroll:partial] /tmp/frama-sv-aplk_8ra/output/program.c:25: 
+INFO	FRAMAC	00:22	  loop not completely unrolled
+INFO	FRAMAC	00:25	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:25	  accessing uninitialized left-value. assert \initialized(&b[i]);
+INFO	FRAMAC	00:25	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:25: 
+INFO	FRAMAC	00:25	  starting to merge loop iterations
+INFO	FRAMAC	00:26	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:26: Warning: 
+INFO	FRAMAC	00:26	  signed overflow. assert b[i] + i ≤ 2147483647;
+INFO	FRAMAC	00:26	[eva:loop-unroll:partial] /tmp/frama-sv-aplk_8ra/output/program.c:29: 
+INFO	FRAMAC	00:26	  loop not completely unrolled
+INFO	FRAMAC	00:31	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:30: Warning: 
+INFO	FRAMAC	00:31	  accessing uninitialized left-value. assert \initialized(&b[x]);
+INFO	FRAMAC	00:31	[eva:alarm] /tmp/frama-sv-aplk_8ra/output/program.c:12: Warning: 
+INFO	FRAMAC	00:31	  signed overflow.
+INFO	FRAMAC	00:31	  assert (int)((long long)(-2147483648)) * (int)(-1) ≤ 2147483647;
+INFO	FRAMAC	00:31	[eva] /tmp/frama-sv-aplk_8ra/output/program.c:29: 
+INFO	FRAMAC	00:31	  starting to merge loop iterations

@@ -1,0 +1,17 @@
+- content: []
+  entry_type: invariant_set
+  metadata:
+    creation_time: '2026-11-22T12:20:54Z'
+    format_version: '2.1'
+    producer:
+      name: symbiotic
+      version: 11.0.0
+    task:
+      data_model: ILP32
+      input_file_hashes:
+        ../../project/sv-benchmarks/c/array-examples/standard_copyInitSum3_ground.i: 9e3997a2a1cd8cbe038fe2c0a5bc044283ed06667aa7ef42f046d1134291f84e
+      input_files:
+      - ../../project/sv-benchmarks/c/array-examples/standard_copyInitSum3_ground.i
+      language: C
+      specification: CHECK( init(main()), LTL(G ! call(reach_error())) )
+    uuid: d6d064b4-f9e6-4935-9e69-0a5e826e5938

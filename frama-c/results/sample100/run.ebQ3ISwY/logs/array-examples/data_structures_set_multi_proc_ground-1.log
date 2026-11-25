@@ -1,0 +1,506 @@
+# ['/tmp/frama-sv-4zcto9j3/frama-c-sv.py', '--program', '/project/sv-benchmarks/c/array-examples/data_structures_set_multi_proc_ground-1.i', '--property', '/project/sv-benchmarks/c/properties/unreach-call.prp', '--datamodel', 'ILP32', '--reach-as-overflow', '--allow-unsafe']
+INFO	SETUP	00:00	Frama-C is bundled with Frama-C-SV, setting up this version for usage
+INFO	SETUP	00:00	Bundled FRAMA-C has been setup successfully
+INFO	SETUP	00:00	The following version of frama-c located at /tmp/frama-sv-4zcto9j3/framac/bin/frama-c will be used:
+INFO	SETUP	00:00	25.0 (Manganese)
+INFO	WHY3	00:01	Prover Alt-Ergo version 2.4.2 is not recognized.
+INFO	WHY3	00:01	  Known versions for this prover: 2.4.0, 2.4.1.
+INFO	WHY3	00:01	1 prover(s) added (including 1 prover(s) with an unrecognized version)
+INFO	WHY3	00:01	Save config to /tmp/frama-sv-4zcto9j3/.why3.conf
+INFO	WHY3	00:01	
+WARNING	WRAPPER	00:01	Parsing of program failed, running Frama-C without function inlining
+INFO	WRAPPER	00:01	Executing Frama-C with command "/tmp/frama-sv-4zcto9j3/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 0 /tmp/frama-sv-4zcto9j3/output/program.c /tmp/frama-sv-4zcto9j3/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-4zcto9j3/output/report.csv"
+INFO	FRAMAC	00:01	[kernel] Parsing output/program.c (with preprocessing)
+INFO	FRAMAC	00:01	[kernel:typing:no-proto] output/program.c:35: Warning: 
+INFO	FRAMAC	00:01	  Calling function __VERIFIER_nondet_int that is declared without prototype.
+INFO	FRAMAC	00:01	  Its formals will be inferred from actual arguments
+INFO	FRAMAC	00:01	[kernel] Parsing harness.c (with preprocessing)
+INFO	FRAMAC	00:02	[eva] Option -eva-precision 0 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:02	  option -eva-min-loop-unroll set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-auto-loop-unroll set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-widening-delay set to 1.
+INFO	FRAMAC	00:02	  option -eva-partition-history set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-slevel set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-ilevel set to 8 (default value).
+INFO	FRAMAC	00:02	  option -eva-plevel set to 10.
+INFO	FRAMAC	00:02	  option -eva-subdivide-non-linear set to 0 (default value).
+INFO	FRAMAC	00:02	  option -eva-remove-redundant-alarms set to false.
+INFO	FRAMAC	00:02	  option -eva-domains set to 'cvalue' (default value).
+INFO	FRAMAC	00:02	  option -eva-split-return set to '' (default value).
+INFO	FRAMAC	00:02	  option -eva-equality-through-calls set to 'none'.
+INFO	FRAMAC	00:02	  option -eva-octagon-through-calls set to false (default value).
+INFO	FRAMAC	00:02	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:02	[eva] Computing initial state
+INFO	FRAMAC	00:02	[eva] Initial state computed
+INFO	FRAMAC	00:02	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:02	  
+INFO	FRAMAC	00:02	[eva] using specification for function Frama_C_interval
+INFO	FRAMAC	00:02	[eva] output/program.c:33: starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva] output/program.c:46: starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:52: Warning: 
+INFO	FRAMAC	00:02	  accessing uninitialized left-value. assert \initialized(&values[v]);
+INFO	FRAMAC	00:02	[eva] output/program.c:51: starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:23: Warning: 
+INFO	FRAMAC	00:02	  accessing uninitialized left-value. assert \initialized(set + i);
+INFO	FRAMAC	00:02	[eva] output/program.c:22: starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:53: Warning: 
+INFO	FRAMAC	00:02	  accessing uninitialized left-value. assert \initialized(&values[v]);
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:23: Warning: 
+INFO	FRAMAC	00:02	  out of bounds read. assert \valid_read(set + i);
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:17: Warning: 
+INFO	FRAMAC	00:02	  out of bounds write. assert \valid(set + size);
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:02	  accessing uninitialized left-value. assert \initialized(&set[x]);
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:02	  accessing uninitialized left-value. assert \initialized(&set[y]);
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:12: Warning: 
+INFO	FRAMAC	00:02	  signed overflow.
+INFO	FRAMAC	00:02	  assert (int)((long long)(-2147483648)) * (int)(-1) ≤ 2147483647;
+INFO	FRAMAC	00:02	[eva] output/program.c:57: starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:02	  accessing out of bounds index. assert y < 100000;
+INFO	FRAMAC	00:02	[eva] output/program.c:56: starting to merge loop iterations
+INFO	FRAMAC	00:02	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:02	  accessing out of bounds index. assert x < 100000;
+INFO	FRAMAC	00:02	[eva] done for function main
+INFO	FRAMAC	00:02	[eva] output/program.c:12: 
+INFO	FRAMAC	00:02	  assertion 'Eva,signed_overflow' got final status invalid.
+INFO	FRAMAC	00:02	[eva] ====== VALUES COMPUTED ======
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function __VERIFIER_nondet_int:
+INFO	FRAMAC	00:02	  Frama_C_entropy_source ∈ [--..--]
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function elem_exists:
+INFO	FRAMAC	00:02	  i ∈ [0..2147483647]
+INFO	FRAMAC	00:02	  __retres ∈ {0}
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function insert:
+INFO	FRAMAC	00:02	  set[0..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:02	  __retres ∈ [1..100000]
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function reach_error:
+INFO	FRAMAC	00:02	  NON TERMINATING FUNCTION
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function __VERIFIER_assert:
+INFO	FRAMAC	00:02	  
+INFO	FRAMAC	00:02	[eva:final-states] Values at end of function main:
+INFO	FRAMAC	00:02	  n ∈ [0..2147483647]
+INFO	FRAMAC	00:02	  set[0..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:02	  x ∈ [0..2147483647]
+INFO	FRAMAC	00:02	  y ∈ [1..2147483647] or UNINITIALIZED
+INFO	FRAMAC	00:02	  values[0..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:02	  v ∈ {100000}
+INFO	FRAMAC	00:02	  Frama_C_entropy_source ∈ [--..--]
+INFO	FRAMAC	00:02	  __retres ∈ {0}
+INFO	FRAMAC	00:02	[eva:summary] ====== ANALYSIS SUMMARY ======
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	  6 functions analyzed (out of 21): 28% coverage.
+INFO	FRAMAC	00:02	  In these functions, 65 statements reached (out of 77): 84% coverage.
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	  Some errors and warnings have been raised during the analysis:
+INFO	FRAMAC	00:02	    by the Eva analyzer:      0 errors    0 warnings
+INFO	FRAMAC	00:02	    by the Frama-C kernel:    0 errors    1 warning
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	  10 alarms generated by the analysis:
+INFO	FRAMAC	00:02	       5 accesses to uninitialized left-values
+INFO	FRAMAC	00:02	       2 invalid memory accesses
+INFO	FRAMAC	00:02	       2 accesses out of bounds index
+INFO	FRAMAC	00:02	       1 integer overflow
+INFO	FRAMAC	00:02	  1 of them is a sure alarm (invalid status).
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	  Evaluation of the logical properties reached by the analysis:
+INFO	FRAMAC	00:02	    Assertions        0 valid     0 unknown     0 invalid      0 total
+INFO	FRAMAC	00:02	    Preconditions     1 valid     0 unknown     0 invalid      1 total
+INFO	FRAMAC	00:02	  100% of the logical properties reached have been proven.
+INFO	FRAMAC	00:02	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_bool
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_char
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_long
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_uchar
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_uint
+INFO	FRAMAC	00:02	[rte:annot] annotating function __VERIFIER_nondet_ulong
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_alloca
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_huge_val
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_huge_valf
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_inff
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_memcpy
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_memmove
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_memset
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_nan
+INFO	FRAMAC	00:02	[rte:annot] annotating function __builtin_nanf
+INFO	FRAMAC	00:02	[report] Dumping properties in 'output/report.csv'
+INFO	WRAPPER	00:02	Executing Frama-C with command "/tmp/frama-sv-4zcto9j3/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 3 /tmp/frama-sv-4zcto9j3/output/program.c /tmp/frama-sv-4zcto9j3/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-4zcto9j3/output/report.csv"
+INFO	FRAMAC	00:02	[kernel] Parsing output/program.c (with preprocessing)
+INFO	FRAMAC	00:02	[kernel:typing:no-proto] output/program.c:35: Warning: 
+INFO	FRAMAC	00:02	  Calling function __VERIFIER_nondet_int that is declared without prototype.
+INFO	FRAMAC	00:02	  Its formals will be inferred from actual arguments
+INFO	FRAMAC	00:02	[kernel] Parsing harness.c (with preprocessing)
+INFO	FRAMAC	00:03	[eva] Option -eva-precision 3 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:03	  option -eva-min-loop-unroll set to 0 (default value).
+INFO	FRAMAC	00:03	  option -eva-auto-loop-unroll set to 64.
+INFO	FRAMAC	00:03	  option -eva-widening-delay set to 2.
+INFO	FRAMAC	00:03	  option -eva-partition-history set to 0 (default value).
+INFO	FRAMAC	00:03	  option -eva-slevel set to 35.
+INFO	FRAMAC	00:03	  option -eva-ilevel set to 24.
+INFO	FRAMAC	00:03	  option -eva-plevel set to 70.
+INFO	FRAMAC	00:03	  option -eva-subdivide-non-linear set to 60.
+INFO	FRAMAC	00:03	  option -eva-remove-redundant-alarms set to true (default value).
+INFO	FRAMAC	00:03	  option -eva-domains set to 'cvalue,equality,gauges,symbolic-locations'.
+INFO	FRAMAC	00:03	  option -eva-split-return set to '' (default value).
+INFO	FRAMAC	00:03	  option -eva-equality-through-calls set to 'none'.
+INFO	FRAMAC	00:03	  option -eva-octagon-through-calls set to false (default value).
+INFO	FRAMAC	00:03	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:03	[eva] Computing initial state
+INFO	FRAMAC	00:03	[eva] Initial state computed
+INFO	FRAMAC	00:03	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:03	  
+INFO	FRAMAC	00:03	[eva] using specification for function Frama_C_interval
+INFO	FRAMAC	00:03	[eva] output/program.c:33: starting to merge loop iterations
+INFO	FRAMAC	00:03	[eva:loop-unroll:auto] output/program.c:38: Automatic loop unrolling.
+INFO	FRAMAC	00:03	[eva] output/program.c:46: starting to merge loop iterations
+INFO	FRAMAC	00:03	[eva:loop-unroll:auto] output/program.c:22: Automatic loop unrolling.
+INFO	FRAMAC	00:03	[eva:alarm] output/program.c:52: Warning: 
+INFO	FRAMAC	00:03	  accessing uninitialized left-value. assert \initialized(&values[v]);
+INFO	FRAMAC	00:03	[eva] output/program.c:51: starting to merge loop iterations
+INFO	FRAMAC	00:03	[eva:alarm] output/program.c:23: Warning: 
+INFO	FRAMAC	00:03	  accessing uninitialized left-value. assert \initialized(set + i);
+INFO	FRAMAC	00:03	[eva:alarm] output/program.c:53: Warning: 
+INFO	FRAMAC	00:03	  accessing uninitialized left-value. assert \initialized(&values[v]);
+INFO	FRAMAC	00:03	[eva] output/program.c:22: starting to merge loop iterations
+INFO	FRAMAC	00:03	[eva:alarm] output/program.c:23: Warning: 
+INFO	FRAMAC	00:03	  out of bounds read. assert \valid_read(set + i);
+INFO	FRAMAC	00:03	[eva:alarm] output/program.c:17: Warning: 
+INFO	FRAMAC	00:03	  out of bounds write. assert \valid(set + size);
+INFO	FRAMAC	00:03	[eva:alarm] output/program.c:12: Warning: 
+INFO	FRAMAC	00:03	  signed overflow.
+INFO	FRAMAC	00:03	  assert (int)((long long)(-2147483648)) * (int)(-1) ≤ 2147483647;
+INFO	FRAMAC	00:03	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:03	  accessing uninitialized left-value. assert \initialized(&set[y]);
+INFO	FRAMAC	00:03	[eva] output/program.c:57: starting to merge loop iterations
+INFO	FRAMAC	00:03	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:03	  accessing out of bounds index. assert y < 100000;
+INFO	FRAMAC	00:03	[eva:loop-unroll:auto] output/program.c:57: Automatic loop unrolling.
+INFO	FRAMAC	00:03	[eva] output/program.c:57: Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:03	[eva] output/program.c:57: Trace partitioning superposing up to 200 states
+INFO	FRAMAC	00:03	[eva] output/program.c:57: Trace partitioning superposing up to 300 states
+INFO	FRAMAC	00:03	[eva] output/program.c:57: Trace partitioning superposing up to 400 states
+INFO	FRAMAC	00:04	[eva] output/program.c:56: starting to merge loop iterations
+INFO	FRAMAC	00:04	[eva] output/program.c:57: Trace partitioning superposing up to 500 states
+INFO	FRAMAC	00:04	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:04	  accessing uninitialized left-value. assert \initialized(&set[x]);
+INFO	FRAMAC	00:04	[eva] done for function main
+INFO	FRAMAC	00:04	[eva] output/program.c:12: 
+INFO	FRAMAC	00:04	  assertion 'Eva,signed_overflow' got final status invalid.
+INFO	FRAMAC	00:04	[scope:rm_asserts] removing 1 assertion(s)
+INFO	FRAMAC	00:04	[eva] ====== VALUES COMPUTED ======
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function __VERIFIER_nondet_int:
+INFO	FRAMAC	00:04	  Frama_C_entropy_source ∈ [--..--]
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function elem_exists:
+INFO	FRAMAC	00:04	  i ∈ [0..2147483647]
+INFO	FRAMAC	00:04	  __retres ∈ {0}
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function insert:
+INFO	FRAMAC	00:04	  set[0..34] ∈ [--..--]
+INFO	FRAMAC	00:04	     [35..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:04	  __retres ∈ [1..100000]
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function reach_error:
+INFO	FRAMAC	00:04	  NON TERMINATING FUNCTION
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function __VERIFIER_assert:
+INFO	FRAMAC	00:04	  
+INFO	FRAMAC	00:04	[eva:final-states] Values at end of function main:
+INFO	FRAMAC	00:04	  n ∈ [35..100000]
+INFO	FRAMAC	00:04	  set[0..34] ∈ [--..--]
+INFO	FRAMAC	00:04	     [35..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:04	  x ∈ [35..100000]
+INFO	FRAMAC	00:04	  y ∈ [35..100000]
+INFO	FRAMAC	00:04	  values[0..34] ∈ [--..--]
+INFO	FRAMAC	00:04	        [35..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:04	  v ∈ {100000}
+INFO	FRAMAC	00:04	  Frama_C_entropy_source ∈ [--..--]
+INFO	FRAMAC	00:04	  __retres ∈ {0}
+INFO	FRAMAC	00:04	[eva:summary] ====== ANALYSIS SUMMARY ======
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	  6 functions analyzed (out of 21): 28% coverage.
+INFO	FRAMAC	00:04	  In these functions, 65 statements reached (out of 77): 84% coverage.
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	  Some errors and warnings have been raised during the analysis:
+INFO	FRAMAC	00:04	    by the Eva analyzer:      0 errors    0 warnings
+INFO	FRAMAC	00:04	    by the Frama-C kernel:    0 errors    1 warning
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	  9 alarms generated by the analysis:
+INFO	FRAMAC	00:04	       5 accesses to uninitialized left-values
+INFO	FRAMAC	00:04	       2 invalid memory accesses
+INFO	FRAMAC	00:04	       1 access out of bounds index
+INFO	FRAMAC	00:04	       1 integer overflow
+INFO	FRAMAC	00:04	  1 of them is a sure alarm (invalid status).
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	  Evaluation of the logical properties reached by the analysis:
+INFO	FRAMAC	00:04	    Assertions        0 valid     0 unknown     0 invalid      0 total
+INFO	FRAMAC	00:04	    Preconditions     1 valid     0 unknown     0 invalid      1 total
+INFO	FRAMAC	00:04	  100% of the logical properties reached have been proven.
+INFO	FRAMAC	00:04	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_bool
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_char
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_long
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_uchar
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_uint
+INFO	FRAMAC	00:04	[rte:annot] annotating function __VERIFIER_nondet_ulong
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_alloca
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_huge_val
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_huge_valf
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_inff
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_memcpy
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_memmove
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_memset
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_nan
+INFO	FRAMAC	00:04	[rte:annot] annotating function __builtin_nanf
+INFO	FRAMAC	00:04	[report] Dumping properties in 'output/report.csv'
+INFO	WRAPPER	00:04	Executing Frama-C with command "/tmp/frama-sv-4zcto9j3/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 6 /tmp/frama-sv-4zcto9j3/output/program.c /tmp/frama-sv-4zcto9j3/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-4zcto9j3/output/report.csv"
+INFO	FRAMAC	00:04	[kernel] Parsing output/program.c (with preprocessing)
+INFO	FRAMAC	00:04	[kernel:typing:no-proto] output/program.c:35: Warning: 
+INFO	FRAMAC	00:04	  Calling function __VERIFIER_nondet_int that is declared without prototype.
+INFO	FRAMAC	00:04	  Its formals will be inferred from actual arguments
+INFO	FRAMAC	00:04	[kernel] Parsing harness.c (with preprocessing)
+INFO	FRAMAC	00:05	[eva] Option -eva-precision 6 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:05	  option -eva-min-loop-unroll set to 0 (default value).
+INFO	FRAMAC	00:05	  option -eva-auto-loop-unroll set to 192.
+INFO	FRAMAC	00:05	  option -eva-widening-delay set to 4.
+INFO	FRAMAC	00:05	  option -eva-partition-history set to 1.
+INFO	FRAMAC	00:05	  option -eva-slevel set to 160.
+INFO	FRAMAC	00:05	  option -eva-ilevel set to 64.
+INFO	FRAMAC	00:05	  option -eva-plevel set to 200 (default value).
+INFO	FRAMAC	00:05	  option -eva-subdivide-non-linear set to 120.
+INFO	FRAMAC	00:05	  option -eva-remove-redundant-alarms set to true (default value).
+INFO	FRAMAC	00:05	  option -eva-domains set to 'cvalue,equality,gauges,octagon,symbolic-locations'.
+INFO	FRAMAC	00:05	  option -eva-split-return set to 'auto'.
+INFO	FRAMAC	00:05	  option -eva-equality-through-calls set to 'formals' (default value).
+INFO	FRAMAC	00:05	  option -eva-octagon-through-calls set to false (default value).
+INFO	FRAMAC	00:05	[eva] Splitting return states on:
+INFO	FRAMAC	00:05	  \return(__VERIFIER_nondet_int) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(elem_exists) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(seed48) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(calloc) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(malloc) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(realloc) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(reallocarray) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(getenv) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(bsearch) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(alloca) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(memchr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(memcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(mempcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(memmove) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(memset) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strchr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strchrnul) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strrchr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strpbrk) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strstr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strcasestr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strtok) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strtok_r) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strsep) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strerror) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strncpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(stpcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strcat) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strncat) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strdup) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strndup) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(strsignal) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(Frama_C_nondet_ptr) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__builtin_alloca) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__builtin_memcpy) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__builtin_memset) == 0 (auto)
+INFO	FRAMAC	00:05	  \return(__builtin_memmove) == 0 (auto)
+INFO	FRAMAC	00:05	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:05	[eva] Computing initial state
+INFO	FRAMAC	00:05	[eva] Initial state computed
+INFO	FRAMAC	00:05	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:05	  
+INFO	FRAMAC	00:05	[eva] using specification for function Frama_C_interval
+INFO	FRAMAC	00:05	[eva] harness.c:19: cannot properly split on \result == 0
+INFO	FRAMAC	00:05	[eva] output/program.c:33: Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:05	[eva] output/program.c:33: starting to merge loop iterations
+INFO	FRAMAC	00:05	[eva:loop-unroll:auto] output/program.c:38: Automatic loop unrolling.
+INFO	FRAMAC	00:05	[eva] output/program.c:46: starting to merge loop iterations
+INFO	FRAMAC	00:05	[eva:loop-unroll:auto] output/program.c:22: Automatic loop unrolling.
+INFO	FRAMAC	00:07	[eva] output/program.c:25: Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:08	[eva] output/program.c:22: Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:08	[eva] output/program.c:52: Trace partitioning superposing up to 200 states
+INFO	FRAMAC	00:12	[eva] output/program.c:25: Trace partitioning superposing up to 200 states
+INFO	FRAMAC	00:13	[eva] output/program.c:52: Trace partitioning superposing up to 300 states
+INFO	FRAMAC	00:14	[eva:alarm] output/program.c:52: Warning: 
+INFO	FRAMAC	00:14	  accessing uninitialized left-value. assert \initialized(&values[v]);
+INFO	FRAMAC	00:14	[eva:alarm] output/program.c:53: Warning: 
+INFO	FRAMAC	00:14	  accessing uninitialized left-value. assert \initialized(&values[v]);
+INFO	FRAMAC	00:14	[eva] output/program.c:51: starting to merge loop iterations
+INFO	FRAMAC	00:14	[eva:alarm] output/program.c:23: Warning: 
+INFO	FRAMAC	00:14	  accessing uninitialized left-value. assert \initialized(set + i);
+INFO	FRAMAC	00:15	[eva] output/program.c:22: starting to merge loop iterations
+INFO	FRAMAC	00:15	[eva:alarm] output/program.c:23: Warning: 
+INFO	FRAMAC	00:15	  out of bounds read. assert \valid_read(set + i);
+INFO	FRAMAC	00:15	[eva:alarm] output/program.c:17: Warning: 
+INFO	FRAMAC	00:15	  out of bounds write. assert \valid(set + size);
+INFO	FRAMAC	00:15	[eva:alarm] output/program.c:12: Warning: 
+INFO	FRAMAC	00:15	  signed overflow.
+INFO	FRAMAC	00:15	  assert (int)((long long)(-2147483648)) * (int)(-1) ≤ 2147483647;
+INFO	FRAMAC	00:15	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:15	  accessing uninitialized left-value. assert \initialized(&set[y]);
+INFO	FRAMAC	00:15	[eva] output/program.c:57: starting to merge loop iterations
+INFO	FRAMAC	00:15	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:15	  accessing out of bounds index. assert y < 100000;
+INFO	FRAMAC	00:15	[eva:loop-unroll:auto] output/program.c:57: Automatic loop unrolling.
+INFO	FRAMAC	00:15	[eva] output/program.c:57: Trace partitioning superposing up to 400 states
+INFO	FRAMAC	00:15	[eva] output/program.c:57: Trace partitioning superposing up to 500 states
+INFO	FRAMAC	00:15	[eva] output/program.c:57: Trace partitioning superposing up to 600 states
+INFO	FRAMAC	00:15	[eva] output/program.c:56: starting to merge loop iterations
+INFO	FRAMAC	00:15	[eva:alarm] output/program.c:58: Warning: 
+INFO	FRAMAC	00:15	  accessing uninitialized left-value. assert \initialized(&set[x]);
+INFO	FRAMAC	00:16	[eva] done for function main
+INFO	FRAMAC	00:16	[eva] output/program.c:12: 
+INFO	FRAMAC	00:16	  assertion 'Eva,signed_overflow' got final status invalid.
+INFO	FRAMAC	00:16	[scope:rm_asserts] removing 1 assertion(s)
+INFO	FRAMAC	00:16	[eva] ====== VALUES COMPUTED ======
+INFO	FRAMAC	00:16	[eva:final-states] Values at end of function __VERIFIER_nondet_int:
+INFO	FRAMAC	00:16	  Frama_C_entropy_source ∈ [--..--]
+INFO	FRAMAC	00:16	[eva:final-states] Values at end of function elem_exists:
+INFO	FRAMAC	00:16	  i ∈ [0..2147483647]
+INFO	FRAMAC	00:16	  __retres ∈ {0}
+INFO	FRAMAC	00:16	[eva:final-states] Values at end of function insert:
+INFO	FRAMAC	00:16	  set[0..159] ∈ [--..--]
+INFO	FRAMAC	00:16	     [160..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:16	  __retres ∈ [1..100000]
+INFO	FRAMAC	00:16	[eva:final-states] Values at end of function reach_error:
+INFO	FRAMAC	00:16	  NON TERMINATING FUNCTION
+INFO	FRAMAC	00:16	[eva:final-states] Values at end of function __VERIFIER_assert:
+INFO	FRAMAC	00:16	  
+INFO	FRAMAC	00:16	[eva:final-states] Values at end of function main:
+INFO	FRAMAC	00:16	  n ∈ [81..100000]
+INFO	FRAMAC	00:16	  set[0..159] ∈ [--..--]
+INFO	FRAMAC	00:16	     [160..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:16	  x ∈ [81..100000]
+INFO	FRAMAC	00:16	  y ∈ [81..100000]
+INFO	FRAMAC	00:16	  values[0..159] ∈ [--..--]
+INFO	FRAMAC	00:16	        [160..99999] ∈ [--..--] or UNINITIALIZED
+INFO	FRAMAC	00:16	  v ∈ {100000}
+INFO	FRAMAC	00:16	  Frama_C_entropy_source ∈ [--..--]
+INFO	FRAMAC	00:16	  __retres ∈ {0}
+INFO	FRAMAC	00:16	[eva:summary] ====== ANALYSIS SUMMARY ======
+INFO	FRAMAC	00:16	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:16	  6 functions analyzed (out of 21): 28% coverage.
+INFO	FRAMAC	00:16	  In these functions, 65 statements reached (out of 77): 84% coverage.
+INFO	FRAMAC	00:16	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:16	  Some errors and warnings have been raised during the analysis:
+INFO	FRAMAC	00:16	    by the Eva analyzer:      0 errors    0 warnings
+INFO	FRAMAC	00:16	    by the Frama-C kernel:    0 errors    1 warning
+INFO	FRAMAC	00:16	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:16	  9 alarms generated by the analysis:
+INFO	FRAMAC	00:16	       5 accesses to uninitialized left-values
+INFO	FRAMAC	00:16	       2 invalid memory accesses
+INFO	FRAMAC	00:16	       1 access out of bounds index
+INFO	FRAMAC	00:16	       1 integer overflow
+INFO	FRAMAC	00:16	  1 of them is a sure alarm (invalid status).
+INFO	FRAMAC	00:16	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:16	  Evaluation of the logical properties reached by the analysis:
+INFO	FRAMAC	00:16	    Assertions        0 valid     0 unknown     0 invalid      0 total
+INFO	FRAMAC	00:16	    Preconditions     1 valid     0 unknown     0 invalid      1 total
+INFO	FRAMAC	00:16	  100% of the logical properties reached have been proven.
+INFO	FRAMAC	00:16	  ----------------------------------------------------------------------------
+INFO	FRAMAC	00:16	[rte:annot] annotating function __VERIFIER_nondet_bool
+INFO	FRAMAC	00:16	[rte:annot] annotating function __VERIFIER_nondet_char
+INFO	FRAMAC	00:16	[rte:annot] annotating function __VERIFIER_nondet_long
+INFO	FRAMAC	00:16	[rte:annot] annotating function __VERIFIER_nondet_uchar
+INFO	FRAMAC	00:16	[rte:annot] annotating function __VERIFIER_nondet_uint
+INFO	FRAMAC	00:16	[rte:annot] annotating function __VERIFIER_nondet_ulong
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_alloca
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_huge_val
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_huge_valf
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_inff
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_memcpy
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_memmove
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_memset
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_nan
+INFO	FRAMAC	00:16	[rte:annot] annotating function __builtin_nanf
+INFO	FRAMAC	00:16	[report] Dumping properties in 'output/report.csv'
+INFO	WRAPPER	00:16	Executing Frama-C with command "/tmp/frama-sv-4zcto9j3/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 9 /tmp/frama-sv-4zcto9j3/output/program.c /tmp/frama-sv-4zcto9j3/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-4zcto9j3/output/report.csv"
+INFO	FRAMAC	00:16	[kernel] Parsing output/program.c (with preprocessing)
+INFO	FRAMAC	00:16	[kernel:typing:no-proto] output/program.c:35: Warning: 
+INFO	FRAMAC	00:16	  Calling function __VERIFIER_nondet_int that is declared without prototype.
+INFO	FRAMAC	00:16	  Its formals will be inferred from actual arguments
+INFO	FRAMAC	00:16	[kernel] Parsing harness.c (with preprocessing)
+INFO	FRAMAC	00:17	[eva] Option -eva-precision 9 detected, automatic configuration of the analysis:
+INFO	FRAMAC	00:17	  option -eva-min-loop-unroll set to 2.
+INFO	FRAMAC	00:17	  option -eva-auto-loop-unroll set to 512.
+INFO	FRAMAC	00:17	  option -eva-widening-delay set to 5.
+INFO	FRAMAC	00:17	  option -eva-partition-history set to 1.
+INFO	FRAMAC	00:17	  option -eva-slevel set to 1000.
+INFO	FRAMAC	00:17	  option -eva-ilevel set to 256.
+INFO	FRAMAC	00:17	  option -eva-plevel set to 700.
+INFO	FRAMAC	00:17	  option -eva-subdivide-non-linear set to 180.
+INFO	FRAMAC	00:17	  option -eva-remove-redundant-alarms set to true (default value).
+INFO	FRAMAC	00:17	  option -eva-domains set to 'cvalue,equality,gauges,octagon,symbolic-locations'.
+INFO	FRAMAC	00:17	  option -eva-split-return set to 'auto'.
+INFO	FRAMAC	00:17	  option -eva-equality-through-calls set to 'formals' (default value).
+INFO	FRAMAC	00:17	  option -eva-octagon-through-calls set to true.
+INFO	FRAMAC	00:17	[eva] Splitting return states on:
+INFO	FRAMAC	00:17	  \return(__VERIFIER_nondet_int) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(elem_exists) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(seed48) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(calloc) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(malloc) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(realloc) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(reallocarray) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(getenv) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(bsearch) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(alloca) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(memchr) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(memcpy) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(mempcpy) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(memmove) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(memset) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strchr) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strchrnul) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strrchr) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strpbrk) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strstr) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strcasestr) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strtok) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strtok_r) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strsep) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strerror) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strcpy) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strncpy) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(stpcpy) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strcat) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strncat) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strdup) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strndup) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(strsignal) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(Frama_C_nondet_ptr) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(__builtin_alloca) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(__builtin_memcpy) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(__builtin_memset) == 0 (auto)
+INFO	FRAMAC	00:17	  \return(__builtin_memmove) == 0 (auto)
+INFO	FRAMAC	00:17	[eva] Analyzing a complete application starting at main
+INFO	FRAMAC	00:17	[eva] Computing initial state
+INFO	FRAMAC	00:17	[eva] Initial state computed
+INFO	FRAMAC	00:17	[eva:initial-state] Values of globals at initialization
+INFO	FRAMAC	00:17	  
+INFO	FRAMAC	00:17	[eva] using specification for function Frama_C_interval
+INFO	FRAMAC	00:17	[eva] harness.c:19: cannot properly split on \result == 0
+INFO	FRAMAC	00:17	[eva:loop-unroll:partial] output/program.c:33: loop not completely unrolled
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 200 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 300 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 400 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 500 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 600 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 700 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 800 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 900 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: Trace partitioning superposing up to 1000 states
+INFO	FRAMAC	00:17	[eva] output/program.c:33: starting to merge loop iterations
+INFO	FRAMAC	00:17	[eva:loop-unroll:auto] output/program.c:38: Automatic loop unrolling.
+INFO	FRAMAC	00:17	[eva:loop-unroll:partial] output/program.c:46: loop not completely unrolled
+INFO	FRAMAC	00:17	[eva] output/program.c:46: starting to merge loop iterations
+INFO	FRAMAC	00:17	[eva:loop-unroll:auto] output/program.c:22: Automatic loop unrolling.
+INFO	FRAMAC	00:17	[eva:loop-unroll:partial] output/program.c:51: loop not completely unrolled
+INFO	FRAMAC	00:20	[eva] output/program.c:22: Trace partitioning superposing up to 100 states
+INFO	FRAMAC	00:30	[eva] output/program.c:22: Trace partitioning superposing up to 200 states
+INFO	FRAMAC	00:47	[eva] output/program.c:22: Trace partitioning superposing up to 300 states

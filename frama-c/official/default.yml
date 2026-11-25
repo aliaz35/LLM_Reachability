@@ -1,0 +1,22 @@
+# This file is part of frama-c-sv,
+# a wrapper around Frama-C that makes it possible
+# to execute Frama-C as part of the Competition on Software Verification:
+# https://gitlab.com/sosy-lab/software/frama-c-sv
+#
+# SPDX-FileCopyrightText: 2022 Dirk Beyer <https://www.sosy-lab.org>
+#
+# SPDX-License-Identifier: Apache-2.0
+
+- common:
+    - inline-functions
+- unreach-call:
+    - frama-c-options: ["-wp", "-wp-prover", "coq"]
+- no-overflow:
+    - restart-eva: [0, 3, 6, 9, 11]
+    - frama-c-options: ["-eva", "-rte", "-eva-no-alloc-returns-null"]
+- valid-acsl:
+    - frama-c-options: ["-wp", "-wp-prover", "coq"]
+- valid-memsafety:
+    - frama-c-options: ["-eva", "-rte", "-eva-no-alloc-returns-null"]
+- termination:
+    - frama-c-options: ["-eva", "-rte", "-eva-no-alloc-returns-null"]

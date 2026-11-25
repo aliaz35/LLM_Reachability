@@ -1,0 +1,17 @@
+- content: []
+  entry_type: invariant_set
+  metadata:
+    creation_time: '2026-11-22T12:28:06Z'
+    format_version: '2.1'
+    producer:
+      name: symbiotic
+      version: 11.0.0
+    task:
+      data_model: ILP32
+      input_file_hashes:
+        ../../project/sv-benchmarks/c/array-programs/partial_mod_count_limited_2.c: d1c5dbef70eb17e658ce13a53ba3c925aaef4da45bcaa9e57399f7ada50ab560
+      input_files:
+      - ../../project/sv-benchmarks/c/array-programs/partial_mod_count_limited_2.c
+      language: C
+      specification: CHECK( init(main()), LTL(G ! call(reach_error())) )
+    uuid: 9b67f309-384d-4cf0-95fc-b11eab499420

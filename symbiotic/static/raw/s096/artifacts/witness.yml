@@ -1,0 +1,17 @@
+- content: []
+  entry_type: invariant_set
+  metadata:
+    creation_time: '2026-11-22T12:29:24Z'
+    format_version: '2.1'
+    producer:
+      name: symbiotic
+      version: 11.0.0
+    task:
+      data_model: ILP32
+      input_file_hashes:
+        ../../project/sv-benchmarks/c/reducercommutativity/avg40-2.i: 21c974f13172a377e01c3d90378bf51a06f0d50f73d7b77ee448dcdb2047e228
+      input_files:
+      - ../../project/sv-benchmarks/c/reducercommutativity/avg40-2.i
+      language: C
+      specification: CHECK( init(main()), LTL(G ! call(reach_error())) )
+    uuid: e422e206-24c3-497d-a738-e62f466ab7ee

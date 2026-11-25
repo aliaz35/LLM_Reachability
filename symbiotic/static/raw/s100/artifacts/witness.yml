@@ -1,0 +1,69 @@
+- content:
+  - segment:
+    - waypoint:
+        action: follow
+        constraint:
+          format: ext_c_expression
+          value: \result == 3
+        location:
+          column: 29
+          file_name: ../../project/sv-benchmarks/c/reducercommutativity/rangesum.i
+          line: 43
+        type: function_return
+  - segment:
+    - waypoint:
+        action: follow
+        constraint:
+          format: ext_c_expression
+          value: \result == 0
+        location:
+          column: 34
+          file_name: ../../project/sv-benchmarks/c/reducercommutativity/rangesum.i
+          line: 19
+        type: function_return
+  - segment:
+    - waypoint:
+        action: follow
+        constraint:
+          format: ext_c_expression
+          value: \result == 0
+        location:
+          column: 34
+          file_name: ../../project/sv-benchmarks/c/reducercommutativity/rangesum.i
+          line: 19
+        type: function_return
+  - segment:
+    - waypoint:
+        action: follow
+        constraint:
+          format: ext_c_expression
+          value: \result == 1
+        location:
+          column: 34
+          file_name: ../../project/sv-benchmarks/c/reducercommutativity/rangesum.i
+          line: 19
+        type: function_return
+  - segment:
+    - waypoint:
+        action: follow
+        location:
+          column: 8
+          file_name: ../../project/sv-benchmarks/c/reducercommutativity/rangesum.i
+          line: 64
+        type: target
+  entry_type: violation_sequence
+  metadata:
+    creation_time: '2026-11-22T12:29:35Z'
+    format_version: '2.1'
+    producer:
+      name: symbiotic
+      version: 11.0.0
+    task:
+      data_model: ILP32
+      input_file_hashes:
+        ../../project/sv-benchmarks/c/reducercommutativity/rangesum.i: 4dc91bf2fc8981aab63c1ee768384f1c8f580edfe4618d65089a78f799b6ddb8
+      input_files:
+      - ../../project/sv-benchmarks/c/reducercommutativity/rangesum.i
+      language: C
+      specification: CHECK( init(main()), LTL(G ! call(reach_error())) )
+    uuid: 844132b5-e73c-4e08-aeee-6e5f03c79a6d

@@ -1,0 +1,25 @@
+- content:
+  - segment:
+    - waypoint:
+        action: follow
+        location:
+          column: 58
+          file_name: ../../project/sv-benchmarks/c/array-industry-pattern/array_of_struct_loop_dep.i
+          line: 13
+        type: target
+  entry_type: violation_sequence
+  metadata:
+    creation_time: '2026-11-22T12:25:00Z'
+    format_version: '2.1'
+    producer:
+      name: symbiotic
+      version: 11.0.0
+    task:
+      data_model: ILP32
+      input_file_hashes:
+        ../../project/sv-benchmarks/c/array-industry-pattern/array_of_struct_loop_dep.i: 5cebeb76ad4442dbfc7818683322baaa88203ae05c49411b79170e1662f915e0
+      input_files:
+      - ../../project/sv-benchmarks/c/array-industry-pattern/array_of_struct_loop_dep.i
+      language: C
+      specification: CHECK( init(main()), LTL(G ! call(reach_error())) )
+    uuid: 85bf6b22-5ab9-4c11-8ace-e938be537418

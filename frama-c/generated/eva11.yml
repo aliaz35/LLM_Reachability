@@ -1,0 +1,29 @@
+- common:
+  - inline-functions
+- unreach-call:
+  - frama-c-options:
+    - -wp
+    - -wp-prover
+    - coq
+- no-overflow:
+  - restart-eva:
+    - 11
+  - frama-c-options:
+    - -eva
+    - -rte
+    - -eva-no-alloc-returns-null
+- valid-acsl:
+  - frama-c-options:
+    - -wp
+    - -wp-prover
+    - coq
+- valid-memsafety:
+  - frama-c-options:
+    - -eva
+    - -rte
+    - -eva-no-alloc-returns-null
+- termination:
+  - frama-c-options:
+    - -eva
+    - -rte
+    - -eva-no-alloc-returns-null

@@ -1,0 +1,4 @@
+official -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 0 | -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 3 | -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 6 | -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 9 | -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 11
+eva11 -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 11
+eva11-arrays -eva -rte -eva-no-alloc-returns-null -eva-auto-loop-unroll 2048 -eva-ilevel 512 -machdep x86_32 -eva-precision 11
+Task input/data model: Counter({('.c', 'ILP32'): 256, ('.i', 'ILP32'): 171})

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<graph edgedefault="directed">
+<node id="0">
+  <data key="entry">true</data>
+</node>
+<node id="1"/>
+<edge source="0" target="1">
+  <data key="assumption">\result==1</data>
+  <data key="assumption.resultfunction">__VERIFIER_nondet_int</data>
+  <data key="startline">23</data>
+</edge>
+<node id="2">
+  <data key="violation">true</data>
+</node>
+<edge source="1" target="2"/>
+<data key="witness-type">violation_witness</data><data key="sourcecodelang">C</data><data key="producer">Symbiotic</data><data key="specification">CHECK( init(main()), LTL(G ! call(reach_error())) )</data><data key="programfile">/project/sv-benchmarks/c/array-fpi/ncompf.c</data><data key="programhash">9828ae97bd89bb8bc9e03b825846d0b3720f0cca297df36eda8ff823667b1534</data><data key="architecture">32bit</data><data key="creationtime">2026-11-22T12:23:54Z</data></graph>
+<key id="witness-type" for="graph" attr.type="string" attr.name="witness-type"/><key id="specification" for="graph" attr.type="string" attr.name="specification"/><key id="programfile" for="graph" attr.type="string" attr.name="programfile"/><key id="sourcecodelang" for="graph" attr.type="string" attr.name="sourcecodelang"/><key id="producer" for="graph" attr.type="string" attr.name="producer"/><key id="creationtime" for="graph" attr.type="string" attr.name="creationtime"/><key id="architecture" for="graph" attr.type="string" attr.name="architecture"/><key id="programhash" for="graph" attr.type="string" attr.name="programhash"/><key id="entry" for="node" attr.type="string" attr.name="entry"/><key id="violation" for="node" attr.type="string" attr.name="violation"/><key id="invariant" for="node" attr.type="string" attr.name="invariant"/><key id="invariant.scope" for="node" attr.type="string" attr.name="invariant.scope"/><key id="assumption" for="edge" attr.type="string" attr.name="assumption"/><key id="assumption.resultfunction" for="edge" attr.type="string" attr.name="assumption.resultfunction"/><key id="startline" for="edge" attr.type="string" attr.name="startline"/><key id="endline" for="edge" attr.type="string" attr.name="endline"/><key id="threadId" for="edge" attr.type="string" attr.name="threadId"/><key id="createThread" for="edge" attr.type="string" attr.name="createThread"/><key id="cyclehead" for="node" attr.type="boolean" attr.name="cyclehead"><default>false</default></key><key id="enterLoopHead" for="edge" attr.type="boolean" attr.name="enterLoopHead"><default>false</default></key></graphml>

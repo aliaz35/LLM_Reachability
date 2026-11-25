@@ -1,0 +1,9 @@
+INFO	SETUP	00:00	Frama-C is bundled with Frama-C-Eva, setting up this version for usage
+INFO	SETUP	00:00	The following version of frama-c located at frama-c will be used:
+INFO	SETUP	00:00	34.0~beta (Selenium)
+INFO	WRAPPER	00:00	Executing Frama-C with command "frama-c -machdep gcc_x86_32 -eva-precision 0 /tmp/eva-s071-wj5leyh4/output/output_2026-11-22T08-49-03+00-00_8fc9_init-non-constant-3-u/program.c /tmp/eva-s071-wj5leyh4/harness.c -cpp-extra-args='-D__builtin_alloca(size)=alloca(size)' -eva-builtin malloc:Frama_C_malloc,free:Frama_C_free,calloc:Frama_C_calloc,realloc:Frama_C_realloc,memset:Frama_C_memset -permissive -kernel-warn-key typing:variadic:format:nonliteral=inactive -kernel-warn-key typing:no-proto=inactive -kernel-warn-key CERT:MSC:38=inactive -kernel-warn-key parser:decimal-float=inactive -no-warn-unaligned-pointer -eva-no-alloc-returns-null -eva-initialized-locals -eva-alloc-initialized -no-autoload-plugins -load-module eva,from,server,scope,report,inout,eva.server_api -eva -eva-verbose=2 -eva-auto-evaluation /tmp/eva-s071-wj5leyh4/output/output_2026-11-22T08-49-03+00-00_8fc9_init-non-constant-3-u/eval.json"
+INFO	FRAMAC	00:00	[kernel] Parsing output/output_2026-11-22T08-49-03+00-00_8fc9_init-non-constant-3-u/program.c (with preprocessing)
+[kernel] output/output_2026-11-22T08-49-03+00-00_8fc9_init-non-constant-3-u/program.c:22: Frama-C aborted: unimplemented feature.
+  You may send a feature request at https://git.frama-c.com/pub/frama-c/issues with:
+  '[Frama-C] For multi-dimensional arrays, variable length is only supported on the first dimension'.
+INFO	RESULT	00:00	unknown(retcode: 3, unimplemented feature)

@@ -1,0 +1,36 @@
+- content:
+  - segment:
+    - waypoint:
+        action: follow
+        constraint:
+          format: ext_c_expression
+          value: \result == 1
+        location:
+          column: 28
+          file_name: ../../project/sv-benchmarks/c/array-fpi/ms1f.c
+          line: 23
+        type: function_return
+  - segment:
+    - waypoint:
+        action: follow
+        location:
+          column: 58
+          file_name: ../../project/sv-benchmarks/c/array-fpi/ms1f.c
+          line: 15
+        type: target
+  entry_type: violation_sequence
+  metadata:
+    creation_time: '2026-11-22T12:23:37Z'
+    format_version: '2.1'
+    producer:
+      name: symbiotic
+      version: 11.0.0
+    task:
+      data_model: ILP32
+      input_file_hashes:
+        ../../project/sv-benchmarks/c/array-fpi/ms1f.c: 6d53d0c5140132772dbe7b2411a0e5f61e1871ba1484fe3a275622a831eef23f
+      input_files:
+      - ../../project/sv-benchmarks/c/array-fpi/ms1f.c
+      language: C
+      specification: CHECK( init(main()), LTL(G ! call(reach_error())) )
+    uuid: 44c7bd40-073a-4987-86f4-59423cd5ef22

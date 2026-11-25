@@ -1,0 +1,26 @@
+# ['/tmp/frama-sv-v_wq203g/frama-c-sv.py', '--program', '/project/sv-benchmarks/c/array-multidimensional/copy-2-u.c', '--property', '/project/sv-benchmarks/c/properties/unreach-call.prp', '--datamodel', 'ILP32', '--reach-as-overflow', '--allow-unsafe']
+INFO	SETUP	00:00	Frama-C is bundled with Frama-C-SV, setting up this version for usage
+INFO	SETUP	00:00	Bundled FRAMA-C has been setup successfully
+INFO	SETUP	00:00	The following version of frama-c located at /tmp/frama-sv-v_wq203g/framac/bin/frama-c will be used:
+INFO	SETUP	00:00	25.0 (Manganese)
+INFO	WHY3	00:00	Prover Alt-Ergo version 2.4.2 is not recognized.
+INFO	WHY3	00:00	  Known versions for this prover: 2.4.0, 2.4.1.
+INFO	WHY3	00:00	1 prover(s) added (including 1 prover(s) with an unrecognized version)
+INFO	WHY3	00:00	Save config to /tmp/frama-sv-v_wq203g/.why3.conf
+INFO	WHY3	00:00	
+WARNING	WRAPPER	00:00	Parsing of program failed, running Frama-C without function inlining
+INFO	WRAPPER	00:00	Executing Frama-C with command "/tmp/frama-sv-v_wq203g/framac/bin/frama-c -eva -rte -eva-no-alloc-returns-null -machdep x86_32 -eva-precision 0 /tmp/frama-sv-v_wq203g/output/program.c /tmp/frama-sv-v_wq203g/harness.c -kernel-warn-key CERT:MSC:38=inactive -then -report-csv /tmp/frama-sv-v_wq203g/output/report.csv"
+INFO	FRAMAC	00:01	[kernel] Parsing output/program.c (with preprocessing)
+INFO	FRAMAC	00:01	[kernel] output/program.c:18: User Error: 
+INFO	FRAMAC	00:01	  Array length n is not a compile-time constant,
+INFO	FRAMAC	00:01	  and currently VLAs may only have their first dimension as variable.
+INFO	FRAMAC	00:01	[kernel] output/program.c:19: User Error: 
+INFO	FRAMAC	00:01	  Array length n is not a compile-time constant,
+INFO	FRAMAC	00:01	  and currently VLAs may only have their first dimension as variable.
+INFO	FRAMAC	00:01	[kernel:typing:no-proto] output/program.c:29: Warning: 
+INFO	FRAMAC	00:01	  Calling function __VERIFIER_nondet_int that is declared without prototype.
+INFO	FRAMAC	00:01	  Its formals will be inferred from actual arguments
+INFO	FRAMAC	00:01	[kernel] User Error: stopping on file "output/program.c" that has errors. Add '-kernel-msg-key pp'
+INFO	FRAMAC	00:01	  for preprocessing command.
+INFO	FRAMAC	00:01	[kernel] Frama-C aborted: invalid user input.
+INFO	RESULT	00:01	error

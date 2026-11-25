@@ -1,0 +1,8 @@
+__pycache__/
+C/
+sv-benchmarks/
+.venv/
+.uv/
+2017-10-01-juliet-test-suite-for-c-cplusplus-v1-3.zip
+svcomp26-testcomp26-sv-benchmarks.zip
+.DS_Store

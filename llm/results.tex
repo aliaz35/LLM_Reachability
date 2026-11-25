@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{booktabs}
+\begin{document}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & TP & FP & Missed & Precision & Recall & F1 & Coverage \\
+\midrule
+Frama-C & 0 & 0 & 27 & -- & 0.0\% & 0.0\% & 3.0\% \\
+LLM & 6 & 3 & 21 & 66.7\% & 22.2\% & 33.3\% & 96.0\% \\
+Frama-C + LLM & 5 & 2 & 22 & 71.4\% & 18.5\% & 29.4\% & 93.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Array reachability on the same 100 SV-COMP tasks (27 reachable).
+The positive class is a feasible call to \texttt{reach\_error}.
+Precision uses positive predictions. Recall and F1 count all undetected reachable cases as missed,
+including abstentions. Coverage counts determinate answers.
+A dash denotes undefined precision when no positive answer was emitted.}
+\end{table}
+
+Both LLM settings use DeepSeek-V4.1-Flash-1017 and the same program text.
+The assisted setting additionally receives the matching Frama-C/Eva diagnostics.
+Adding those diagnostics changed 5 cases to correct and
+8 cases away from correct.
+\end{document}

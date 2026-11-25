@@ -1,0 +1,17 @@
+- content: []
+  entry_type: invariant_set
+  metadata:
+    creation_time: '2026-11-22T12:25:10Z'
+    format_version: '2.1'
+    producer:
+      name: symbiotic
+      version: 11.0.0
+    task:
+      data_model: ILP32
+      input_file_hashes:
+        ../../project/sv-benchmarks/c/array-industry-pattern/array_of_struct_ptr_flag_init.i: b855c2333aba0768da7f98c0f43af3ba5efb2578eeec0e9146f1a7f4f307c07a
+      input_files:
+      - ../../project/sv-benchmarks/c/array-industry-pattern/array_of_struct_ptr_flag_init.i
+      language: C
+      specification: CHECK( init(main()), LTL(G ! call(reach_error())) )
+    uuid: 3b805987-1ff1-4b9e-bc3a-463319a8215f
