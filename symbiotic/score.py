@@ -17,8 +17,8 @@ def align(project, output):
         original = list(csv.DictReader(stream))
     with (output / "static/results.csv").open(newline="") as stream:
         static = list(csv.DictReader(stream))
-    if len(original) != 100 or len(static) != 100:
-        raise ValueError("Expected 100 predictions per method")
+    if not original or len(original) != len(static):
+        raise ValueError(f"Mismatched task counts: llm={len(original)}, static={len(static)}")
     replies = {}
     for line in (output / "llm/responses.jsonl").read_text().splitlines():
         reply = json.loads(line)
@@ -102,7 +102,7 @@ def render_tex(stats):
         lines.append(label + " & " + " & ".join(text) + end)
     lines += [
         r"\bottomrule", r"\end{tabular}",
-        r"\caption{Array reachability on 100 paired tasks. Each class recall uses",
+        rf"\caption{{Array reachability on {stats['n']} paired tasks. Each class recall uses",
         r"all tasks of that class. Abstentions, timeouts, and errors count as",
         r"misses for their true class. Balanced accuracy is the mean class recall.}",
         r"\end{table}", "",

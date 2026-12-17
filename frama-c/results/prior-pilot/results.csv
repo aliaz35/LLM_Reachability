@@ -1,9 +1,0 @@
-task,id,input_file,input_oid,safety,svcomp26_reported,local_result,return_code,last_eva_precision,seconds
-c/array-examples/standard_init1_ground-1.yml,9502d81845fd,c/array-examples/standard_init1_ground-1.i,cc3be5feb5d90e9d06d3a51f43adc856ffda0d75,false,unknown,unknown,0,"0,3,6,9,11",109.396
-c/array-examples/standard_copyInitSum2_ground-1.yml,79d5f95f506d,c/array-examples/standard_copyInitSum2_ground-1.i,40d16f138583a12db5a8eb549268d81d2cd7c5b1,false,unknown,TIMEOUT,-9,"0,3,6,9,11",120.034
-c/array-examples/standard_copyInitSum2_ground-2.yml,029dff5379d4,c/array-examples/standard_copyInitSum2_ground-2.i,a8b5be8f79215dc416dad5b85f11137cbfb3af37,true,unknown,TIMEOUT,-9,"0,3,6,9,11",120.035
-c/array-examples/standard_copy1_ground-1.yml,3152a8df1673,c/array-examples/standard_copy1_ground-1.i,052e7b83ee1a1be2d20df905362f5d925a3b4a03,true,unknown,TIMEOUT,-9,"0,3,6,9,11",120.038
-c/array-examples/standard_copy1_ground-2.yml,ad6180db9a4b,c/array-examples/standard_copy1_ground-2.i,d75574687a93ea0be1fd1dca061dda4f4546fac6,false,unknown,TIMEOUT,-9,"0,3,6,9,11",120.037
-c/array-examples/standard_init2_ground-2.yml,1b9eb7db7097,c/array-examples/standard_init2_ground-2.i,01cba231c7f0906dcc36fb6dd30cb48719c5bbbf,true,unknown,TIMEOUT,-9,"0,3,6,9,11",120.036
-c/array-examples/standard_init2_ground-1.yml,b597963676de,c/array-examples/standard_init2_ground-1.i,3a9084bd4e3e720a4c332208c1b225a9a2bcfe04,false,unknown,TIMEOUT,-9,"0,3,6,9,11",120.037
-c/array-examples/standard_init1_ground-2.yml,2afc98ea453c,c/array-examples/standard_init1_ground-2.i,7fb869e35bcd60086197211b1227e18a676eba41,true,unknown,TIMEOUT,-9,"0,3,6,9,11",120.042

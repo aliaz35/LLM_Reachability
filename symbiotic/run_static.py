@@ -4,7 +4,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
-import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -33,30 +33,20 @@ PHASES = {
 }
 
 
-def read_csv(path):
-    with path.open(newline="") as stream:
-        return list(csv.DictReader(stream))
+def _load_tasks_module(project):
+    spec = importlib.util.spec_from_file_location("project_tasks", Path(project) / "tasks.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-def load_tasks(project):
-    selected = (project / "sample100.set").read_text().splitlines()
-    if len(selected) != 100 or len(set(selected)) != 100:
-        raise ValueError("Expected 100 unique task definitions")
-    baseline = read_csv(project / "llm/results/paired.csv")
-    if selected != [row["task"] for row in baseline]:
-        raise ValueError("Task list differs from the pure LLM baseline")
-    manifest = {row["task"]: row for row in read_csv(project / "frama-c/tasks.csv")}
-    records = []
-    for row in baseline:
-        task = manifest[row["task"]]
-        source = project / task["input_file"]
-        if hashlib.sha256(source.read_bytes()).hexdigest() != task["input_sha256"]:
-            raise ValueError(f"Input hash mismatch: {source}")
-        if task["data_model"] != "ILP32" or row["expected"] != ("YES" if task["expected"] == "false" else "NO"):
-            raise ValueError(f"Label or data model mismatch for {row['id']}")
-        records.append({"id": row["id"], "task": row["task"],
-                        "input_file": task["input_file"], "expected": row["expected"]})
-    return records
+def load_tasks(project, dataset="sample100.set"):
+    tasks_mod = _load_tasks_module(project)
+    rows = tasks_mod.load_dataset(project, dataset, verify_hash=True)
+    return [
+        {"id": row["id"], "task": row["task"], "input_file": row["input_file"], "expected": row["expected"]}
+        for row in rows
+    ]
 
 
 def get_verdict(text, timeout):
@@ -115,11 +105,12 @@ def main():
     parser.add_argument("project", type=Path)
     parser.add_argument("executable", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--dataset", type=str, default="sample100.set")
     parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--wall-sec", type=int, default=60)
     parser.add_argument("--ids", nargs="+")
     args = parser.parse_args()
-    tasks = load_tasks(args.project)
+    tasks = load_tasks(args.project, args.dataset)
     if args.ids is not None:
         tasks = [t for t in tasks if t["id"] in args.ids]
     if not tasks or args.jobs < 1 or args.wall_sec < 1:

@@ -1,21 +1,8 @@
 {
+  "dataset": "sample100.set",
   "n": 100,
   "reachable": 27,
   "methods": {
-    "frama_c": {
-      "tp": 0,
-      "fp": 0,
-      "tn": 3,
-      "fn": 0,
-      "missed_positives": 27,
-      "unknown": 97,
-      "api_failures": 0,
-      "correct": 3,
-      "precision": null,
-      "recall": 0.0,
-      "f1": 0.0,
-      "coverage": 0.03
-    },
     "llm": {
       "tp": 6,
       "fp": 3,
@@ -29,26 +16,6 @@
       "recall": 0.2222222222222222,
       "f1": 0.3333333333333333,
       "coverage": 0.96
-    },
-    "frama_c_llm": {
-      "tp": 5,
-      "fp": 2,
-      "tn": 65,
-      "fn": 21,
-      "missed_positives": 22,
-      "unknown": 7,
-      "api_failures": 0,
-      "correct": 70,
-      "precision": 0.7142857142857143,
-      "recall": 0.18518518518518517,
-      "f1": 0.29411764705882354,
-      "coverage": 0.93
     }
-  },
-  "llm_paired_changes": {
-    "not_correct_to_correct": 5,
-    "correct_to_not_correct": 8,
-    "both_correct": 65,
-    "neither_correct": 22
   }
 }

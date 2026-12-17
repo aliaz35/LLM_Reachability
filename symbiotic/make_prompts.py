@@ -74,8 +74,8 @@ def main():
     args = parser.parse_args()
     with (args.static_dir / "results.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
-    if len(rows) != 100 or len({row["id"] for row in rows}) != 100:
-        raise ValueError("Expected the complete 100-task Symbiotic result set")
+    if not rows or len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("Expected a non-empty Symbiotic result set with unique task IDs")
     with args.output.open("w") as stream:
         for row in rows:
             item = {"id": row["id"], "symbiotic_notes": notes_for(row, args.static_dir)}

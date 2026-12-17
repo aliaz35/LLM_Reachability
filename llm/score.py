@@ -1,49 +1,50 @@
-"""Score the paired predictions and render a standalone LaTeX table."""
+"""Score the pure DeepSeek predictions and render a standalone LaTeX table."""
 
 import argparse
 from collections import Counter
 import csv
+import importlib.util
 import json
 from pathlib import Path
 
 
 METHODS = {
-    "frama_c": "Frama-C",
-    "llm": "LLM",
-    "frama_c_llm": "Frama-C + LLM",
+    "llm": "DeepSeek (1-turn)",
 }
 
 
-def get_outcomes(project, output):
-    sample = project / "sample100.set"
-    if not sample.exists():
-        sample = project / "frama-c/sample100.set"
-    files = [line.removeprefix("../") for line in sample.read_text().splitlines()]
-    baseline_path = project / "frama-c/results/sample100/eva2027-23483093/results.csv"
-    with baseline_path.open(newline="") as stream:
-        baseline = list(csv.DictReader(stream))
-    if len(files) != 100 or len(set(files)) != 100 or files != [row["task"] for row in baseline]:
-        raise ValueError("Baseline and sample100.set disagree")
+def _load_tasks_module(project):
+    spec = importlib.util.spec_from_file_location("project_tasks", Path(project) / "tasks.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def get_outcomes(project, output, dataset="sample100.set"):
+    tasks_mod = _load_tasks_module(project)
+    tasks = tasks_mod.load_dataset(project, dataset)
     responses = {}
     for line in (output / "responses.jsonl").read_text().splitlines():
+        if not line.strip():
+            continue
         result = json.loads(line)
-        key = result["id"], result["arm"]
-        if key in responses and responses[key]["answer"] is not None:
-            raise ValueError(f"More than one submitted answer for {key}")
-        responses[key] = result
-    expected_responses = {(row["id"], arm) for row in baseline for arm in ("llm", "frama_c_llm")}
-    if set(responses) != expected_responses:
-        raise ValueError(f"Expected all 200 responses or recorded API failures; found {len(responses)}")
+        if result.get("arm", "llm") != "llm":
+            continue
+        task_id = result["id"]
+        if task_id in responses and responses[task_id]["answer"] is not None:
+            raise ValueError(f"More than one submitted answer for {task_id}")
+        responses[task_id] = result
+    expected_ids = {row["id"] for row in tasks}
+    if set(responses) != expected_ids:
+        raise ValueError(f"Expected {len(expected_ids)} responses or recorded API failures; found {len(responses)}")
     pairs = []
-    for row in baseline:
+    for row in tasks:
         task_id = row["id"]
-        verdict = row["status"]
-        frama = "NO" if verdict == "true" else "YES" if verdict in ("false", "false(unreach-call)") else "UNKNOWN"
         pairs.append({
-            "id": task_id, "task": row["task"],
-            "expected": {"true": "NO", "false": "YES"}[row["expected"]], "frama_c": frama,
-            "frama_c_raw": verdict,
-            **{arm: responses[task_id, arm]["answer"] or "API_FAILURE" for arm in ("llm", "frama_c_llm")},
+            "id": task_id,
+            "task": row["task"],
+            "expected": row["expected"],
+            "llm": responses[task_id]["answer"] or "API_FAILURE",
         })
     return pairs
 
@@ -72,7 +73,7 @@ def percent(number):
     return "--" if number is None else rf"{100 * number:.1f}\%"
 
 
-def render_tex(metrics, transitions, n, positives):
+def render_tex(metrics, n, positives):
     head = r"""\documentclass{article}
 \usepackage{booktabs}
 \begin{document}
@@ -91,17 +92,13 @@ Method & TP & FP & Missed & Precision & Recall & F1 & Coverage \\
     footer = rf"""
 \bottomrule
 \end{{tabular}}
-\caption{{Array reachability on the same {n} SV-COMP tasks ({positives} reachable).
+\caption{{Array reachability on {n} SV-COMP tasks ({positives} reachable).
 The positive class is a feasible call to \texttt{{reach\_error}}.
 Precision uses positive predictions. Recall and F1 count all undetected reachable cases as missed,
-including abstentions. Coverage counts determinate answers.
-A dash denotes undefined precision when no positive answer was emitted.}}
+including abstentions. Coverage counts determinate answers.}}
 \end{{table}}
 
-Both LLM settings use DeepSeek-V4.1-Flash-1017 and the same program text.
-The assisted setting additionally receives the matching Frama-C/Eva diagnostics.
-Adding those diagnostics changed {transitions["not_correct_to_correct"]} cases to correct and
-{transitions["correct_to_not_correct"]} cases away from correct.
+The pure LLM baseline uses DeepSeek-V4.1-Flash-1017 on sanitized program text.
 \end{{document}}
 """
     return head + "\n".join(rows) + footer
@@ -110,24 +107,24 @@ Adding those diagnostics changed {transitions["not_correct_to_correct"]} cases t
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--dataset", type=str, default="sample100.set")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent / "results")
     args = parser.parse_args()
-    pairs = get_outcomes(args.project, args.output)
+    pairs = get_outcomes(args.project, args.output, args.dataset)
     scores = {method: score(pairs, method) for method in METHODS}
-    changes = Counter((row["llm"] == row["expected"], row["frama_c_llm"] == row["expected"]) for row in pairs)
-    changes = {
-        "not_correct_to_correct": changes[False, True], "correct_to_not_correct": changes[True, False],
-        "both_correct": changes[True, True], "neither_correct": changes[False, False],
-    }
     with (args.output / "paired.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=pairs[0])
         writer.writeheader()
         writer.writerows(pairs)
-    report = {"n": len(pairs), "reachable": sum(row["expected"] == "YES" for row in pairs),
-              "methods": scores, "llm_paired_changes": changes}
+    report = {
+        "dataset": args.dataset,
+        "n": len(pairs),
+        "reachable": sum(row["expected"] == "YES" for row in pairs),
+        "methods": scores,
+    }
     encoded = json.dumps(report, indent=2) + "\n"
     (args.output / "metrics.json").write_text(encoded)
-    (args.output.parent / "results.tex").write_text(render_tex(scores, changes, report["n"], report["reachable"]))
+    (args.output.parent / "results.tex").write_text(render_tex(scores, report["n"], report["reachable"]))
     print(encoded, end="")
 
 
