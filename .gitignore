@@ -6,3 +6,11 @@ sv-benchmarks/
 2017-10-01-juliet-test-suite-for-c-cplusplus-v1-3.zip
 svcomp26-testcomp26-sv-benchmarks.zip
 .DS_Store
+.env
+.env.*
+!.env.example
+symbiotic.zip
+*.zip
+results/**/raw/
+results/pilot10/
+results/full427/comparison_partial/

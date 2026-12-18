@@ -1,0 +1,186 @@
+{
+  "dataset": "valid_sample.set",
+  "n": 427,
+  "reachable": 113,
+  "unreachable": 314,
+  "methods": {
+    "symbiotic": {
+      "reachable": {
+        "actual": 113,
+        "correct": 79,
+        "predicted": 79,
+        "precision": 1.0,
+        "recall": 0.6991150442477876,
+        "f1": 0.8229166666666666
+      },
+      "unreachable": {
+        "actual": 314,
+        "correct": 59,
+        "predicted": 59,
+        "precision": 1.0,
+        "recall": 0.18789808917197454,
+        "f1": 0.3163538873994638
+      },
+      "correct": 138,
+      "accuracy": 0.3231850117096019,
+      "balanced_accuracy": 0.4435065667098811,
+      "coverage": 0.3231850117096019,
+      "unknown": 0,
+      "timeout": 287,
+      "error": 2,
+      "api_failure": 0,
+      "avg_rounds": 0.0,
+      "total_seconds": 18431.512,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "probe_calls": 0,
+      "probe_confirmed": 0,
+      "early_stops": {
+        "symbiotic_static": 427
+      }
+    },
+    "llm_1turn": {
+      "reachable": {
+        "actual": 113,
+        "correct": 55,
+        "predicted": 135,
+        "precision": 0.4074074074074074,
+        "recall": 0.48672566371681414,
+        "f1": 0.4435483870967742
+      },
+      "unreachable": {
+        "actual": 314,
+        "correct": 234,
+        "predicted": 292,
+        "precision": 0.8013698630136986,
+        "recall": 0.7452229299363057,
+        "f1": 0.7722772277227723
+      },
+      "correct": 289,
+      "accuracy": 0.6768149882903981,
+      "balanced_accuracy": 0.6159742968265599,
+      "coverage": 1.0,
+      "unknown": 0,
+      "timeout": 0,
+      "error": 0,
+      "api_failure": 0,
+      "avg_rounds": 1.0,
+      "total_seconds": 336.637,
+      "prompt_tokens": 251305,
+      "completion_tokens": 21098,
+      "total_tokens": 272403,
+      "probe_calls": 0,
+      "probe_confirmed": 0,
+      "early_stops": {}
+    },
+    "llm_multiturn": {
+      "reachable": {
+        "actual": 113,
+        "correct": 101,
+        "predicted": 105,
+        "precision": 0.9619047619047619,
+        "recall": 0.8938053097345132,
+        "f1": 0.926605504587156
+      },
+      "unreachable": {
+        "actual": 314,
+        "correct": 310,
+        "predicted": 321,
+        "precision": 0.9657320872274143,
+        "recall": 0.9872611464968153,
+        "f1": 0.9763779527559056
+      },
+      "correct": 411,
+      "accuracy": 0.9625292740046838,
+      "balanced_accuracy": 0.9405332281156642,
+      "coverage": 0.9976580796252927,
+      "unknown": 1,
+      "timeout": 0,
+      "error": 0,
+      "api_failure": 0,
+      "avg_rounds": 3.0,
+      "total_seconds": 8880.614,
+      "prompt_tokens": 1499361,
+      "completion_tokens": 290147,
+      "total_tokens": 1789508,
+      "probe_calls": 0,
+      "probe_confirmed": 0,
+      "early_stops": {}
+    },
+    "symbiotic_1turn": {
+      "reachable": {
+        "actual": 113,
+        "correct": 93,
+        "predicted": 135,
+        "precision": 0.6888888888888889,
+        "recall": 0.8230088495575221,
+        "f1": 0.75
+      },
+      "unreachable": {
+        "actual": 314,
+        "correct": 271,
+        "predicted": 291,
+        "precision": 0.9312714776632303,
+        "recall": 0.8630573248407644,
+        "f1": 0.8958677685950414
+      },
+      "correct": 364,
+      "accuracy": 0.8524590163934426,
+      "balanced_accuracy": 0.8430330871991432,
+      "coverage": 0.9976580796252927,
+      "unknown": 1,
+      "timeout": 0,
+      "error": 0,
+      "api_failure": 0,
+      "avg_rounds": 1.0,
+      "total_seconds": 346.601,
+      "prompt_tokens": 284333,
+      "completion_tokens": 19963,
+      "total_tokens": 304296,
+      "probe_calls": 0,
+      "probe_confirmed": 0,
+      "early_stops": {}
+    },
+    "symbiotic_multiturn": {
+      "reachable": {
+        "actual": 113,
+        "correct": 107,
+        "predicted": 113,
+        "precision": 0.9469026548672567,
+        "recall": 0.9469026548672567,
+        "f1": 0.9469026548672567
+      },
+      "unreachable": {
+        "actual": 314,
+        "correct": 307,
+        "predicted": 313,
+        "precision": 0.9808306709265175,
+        "recall": 0.9777070063694268,
+        "f1": 0.9792663476874003
+      },
+      "correct": 414,
+      "accuracy": 0.9695550351288056,
+      "balanced_accuracy": 0.9623048306183417,
+      "coverage": 0.9976580796252927,
+      "unknown": 0,
+      "timeout": 0,
+      "error": 0,
+      "api_failure": 1,
+      "avg_rounds": 1.934,
+      "total_seconds": 1836.03,
+      "prompt_tokens": 1388282,
+      "completion_tokens": 174475,
+      "total_tokens": 1562757,
+      "probe_calls": 63,
+      "probe_confirmed": 24,
+      "early_stops": {
+        "round2_falsifier_confirmed": 9,
+        "round3_judge": 264,
+        "symbiotic_static": 138,
+        "round1_probe_confirmed": 15,
+        "api_failure": 1
+      }
+    }
+  }
+}

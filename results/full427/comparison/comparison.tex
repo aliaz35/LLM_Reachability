@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage[margin=0.8in]{geometry}
+\begin{document}
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Method & \multicolumn{3}{c}{Reachable (\texttt{YES}, $n=113$)} & \multicolumn{3}{c}{Unreachable (\texttt{NO}, $n=314$)} & Bal. Acc. & Cov. & Avg Rnd & Tokens \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & Prec & Rec & F1 & Prec & Rec & F1 & & & & \\
+\midrule
+Symbiotic 11 & 100.0\% & 69.9\% & 82.3\% & 100.0\% & 18.8\% & 31.6\% & 44.4\% & 32.3\% & 0.00 & 0 \\
+DeepSeek (1-turn) & 40.7\% & 48.7\% & 44.4\% & 80.1\% & 74.5\% & 77.2\% & 61.6\% & 100.0\% & 1.00 & 272,403 \\
+DeepSeek (Multi-turn) & 96.2\% & 89.4\% & 92.7\% & 96.6\% & 98.7\% & 97.6\% & 94.1\% & 99.8\% & 3.00 & 1,789,508 \\
+Symbiotic + DeepSeek (1-turn) & 68.9\% & 82.3\% & 75.0\% & 93.1\% & 86.3\% & 89.6\% & 84.3\% & 99.8\% & 1.00 & 304,296 \\
+Symbiotic + DeepSeek (CEGIS) & 94.7\% & 94.7\% & 94.7\% & 98.1\% & 97.8\% & 97.9\% & 96.2\% & 99.8\% & 1.93 & 1,562,757 \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of five verification configurations on \texttt{valid_sample.set} ($n=427$, 113 reachable, 314 unreachable) under SV-COMP ILP32 \texttt{unreach-call} semantics. Timeouts, errors, and abstentions count as misses for their true class. Tokens report total LLM prompt+completion tokens across all tasks.}
+\end{table}
+\end{document}

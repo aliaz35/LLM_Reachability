@@ -40,6 +40,13 @@ class ServiceError(Exception):
     pass
 
 
+def _load_client_module(root):
+    spec = importlib.util.spec_from_file_location("llm_client", Path(root) / "llm/client.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def _load_tasks_module(root):
     spec = importlib.util.spec_from_file_location("project_tasks", Path(root) / "tasks.py")
     module = importlib.util.module_from_spec(spec)
@@ -83,7 +90,11 @@ def predict(key, case, arm="llm", *, system_prompt=SYSTEM, heading="Diagnostic n
         "max_tokens": max_tokens, "response_format": {"type": "json_object"},
         "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": prompt}],
     }
-    request = Request(API, data=json.dumps(payload).encode(), headers={
+    api_url = (os.environ.get("DEEPSEEK_BASE_URL") or "").strip()
+    if api_url and not api_url.endswith("/chat/completions"):
+        api_url = api_url.rstrip("/") + "/chat/completions"
+    endpoint = api_url or API
+    request = Request(endpoint, data=json.dumps(payload).encode(), headers={
         "Content-Type": "application/json", "Authorization": f"Bearer {key}",
     })
     opener = build_opener(ProxyHandler({}), NoRedirect())
@@ -169,6 +180,8 @@ def main():
     args = parser.parse_args()
     if args.concurrency < 1:
         parser.error("--concurrency must be positive")
+    client_mod = _load_client_module(args.project)
+    client_mod.load_dotenv(args.project)
     cases = load_cases(args.project, args.dataset)
     args.output.mkdir(parents=True, exist_ok=True)
     done = set()

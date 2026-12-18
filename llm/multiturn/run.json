@@ -1,0 +1,14 @@
+{
+  "arm": "llm_multiturn",
+  "api": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "model_release": "DeepSeek-V4.1-Flash-1017",
+  "dataset": "sample100.set",
+  "ids": null,
+  "thinking": "disabled",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "concurrency": 6,
+  "ordering_seed": 224,
+  "n_tasks": 100
+}

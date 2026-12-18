@@ -111,6 +111,7 @@ def main():
     parser.add_argument("--concurrency", type=int, default=8)
     args = parser.parse_args()
     client = load_client(args.project)
+    client._load_client_module(args.project).load_dotenv(args.project)
     cases, metadata = prepare(args.project, args.prompts, client, args.dataset, args.concurrency)
     args.output.mkdir(parents=True, exist_ok=True)
     config = args.output / "run.json"

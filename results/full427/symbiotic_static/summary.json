@@ -1,0 +1,16 @@
+{
+  "archive_record": 17698724,
+  "archive_md5": "d1bea40cb82da92b42a97437a8a0b966",
+  "version": "11.0.0-98667541",
+  "jobs": 6,
+  "wall_limit_seconds": 60,
+  "elapsed_seconds": 3114.11,
+  "n": 427,
+  "answers": {
+    "TIMEOUT": 287,
+    "NO": 59,
+    "YES": 79,
+    "ERROR": 2
+  },
+  "cases_with_artifacts": 138
+}
