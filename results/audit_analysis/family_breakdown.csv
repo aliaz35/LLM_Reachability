@@ -1,0 +1,12 @@
+directory,n,expected_YES,expected_NO,symbiotic,llm_1turn,symbiotic_1turn,llm_multiturn,route_llm_multiturn,symbiotic_multiturn
+array-cav19,13,0,13,4,6,10,11,11,10
+array-crafted,43,0,43,8,41,43,43,43,43
+array-examples,89,28,61,28,78,78,84,84,86
+array-fpi,124,62,62,62,67,109,118,124,124
+array-industry-pattern,17,6,11,6,14,15,17,17,15
+array-lopstr16,11,0,11,3,8,9,11,11,11
+array-multidimensional,20,0,20,1,18,18,19,19,19
+array-patterns,37,7,30,0,9,19,35,35,33
+array-programs,16,2,14,9,7,14,16,16,16
+array-tiling,29,2,27,1,23,25,29,29,29
+reducercommutativity,28,6,22,16,18,24,28,28,28

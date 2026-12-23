@@ -1,17 +1,26 @@
-"""Sound counterexample instrumentation and fast Symbiotic probe runner.
+"""Under-approximating counterexample instrumentation and fast Symbiotic probe runner.
 
-Soundness guarantee:
+Under-approximation semantics and assumptions:
   Each __VERIFIER_nondet_<T>() call site is redirected to a deterministic
   wrapper __cegis_nondet_<T>() that returns concrete values of type T from
   the LLM-supplied sequence, then falls back either to a concrete default
   value of type T or to the original symbolic __VERIFIER_nondet_<T>().
-  Because every returned value is a valid inhabitant of type T and no
-  assumptions, assertions, or control-flow logic are altered, the instrumented
-  program's executions form a strict subset of the original program's
-  executions. Therefore:
-    - Symbiotic(instrumented) == YES  ==>  Original program is 100% REACHABLE.
-    - Symbiotic(instrumented) == NO   ==>  Only this concrete hypothesis failed;
-                                           does NOT prove original program safe.
+
+  When (1) instrumentation preserves program semantics, (2) the executed path
+  has well-defined C behavior (no undefined behavior such as signed integer
+  overflow), and (3) the underlying Symbiotic/KLEE verdict is sound, the
+  instrumented executions form a subset of the original program's executions:
+    - Symbiotic(instrumented) == YES  ==>  Tool-reported reachable path under
+                                           the constrained inputs. Note that
+                                           run_probe() passes --no-replay-error,
+                                           so un-replayed hits are tool reports
+                                           rather than independently replayed
+                                           witnesses.
+    - Symbiotic(instrumented) == NO   ==>  Only the imposed input constraints
+                                           did not trigger reach_error(); does
+                                           NOT prove the original program safe.
+    - TIMEOUT / ERROR                 ==>  Inconclusive; gives no reachability
+                                           or safety verdict.
 """
 
 from pathlib import Path

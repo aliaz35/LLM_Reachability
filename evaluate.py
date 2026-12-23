@@ -23,12 +23,25 @@ METHOD_ORDER = (
     "symbiotic_1turn",
     "symbiotic_multiturn",
 )
+OFFLINE_ROUTING_ORDER = (
+    "route_llm_1turn",
+    "route_symbiotic_1turn",
+    "route_llm_multiturn",
+)
+OFFLINE_ROUTING_FALLBACKS = {
+    "route_llm_1turn": "llm_1turn",
+    "route_symbiotic_1turn": "symbiotic_1turn",
+    "route_llm_multiturn": "llm_multiturn",
+}
 METHOD_LABELS = {
     "symbiotic": "Symbiotic 11",
     "llm_1turn": "DeepSeek (1-turn)",
     "llm_multiturn": "DeepSeek (Multi-turn)",
     "symbiotic_1turn": "Symbiotic + DeepSeek (1-turn)",
     "symbiotic_multiturn": "Symbiotic + DeepSeek (CEGIS)",
+    "route_llm_1turn": "Static Route + DeepSeek (1-turn)*",
+    "route_symbiotic_1turn": "Static Route + Symbiotic 1-turn*",
+    "route_llm_multiturn": "Static Route + Debate*",
 }
 CLASSES = {"reachable": "YES", "unreachable": "NO"}
 
@@ -81,6 +94,40 @@ def _load_jsonl_responses(path: Path, *, default_rounds: int = 1, arm_filter: st
     return records
 
 
+def combine_static_routing(
+    static_preds: dict[str, dict],
+    fallback_preds: dict[str, dict],
+) -> dict[str, dict]:
+    """Offline routing: adopt determinate Symbiotic YES/NO; else fall back to LLM.
+
+    Routing reads only static tool verdicts (ground truth is never consulted).
+    Tasks handled directly by the static tool have 0 LLM rounds and 0 LLM tokens;
+    static analysis time is tracked separately in ``static_seconds``.
+    """
+    combined: dict[str, dict] = {}
+    for task_id, static_rec in static_preds.items():
+        if task_id not in fallback_preds:
+            continue
+        if static_rec["answer"] in ("YES", "NO"):
+            combined[task_id] = {
+                "answer": static_rec["answer"],
+                "rounds": 0,
+                "seconds": 0.0,
+                "static_seconds": float(static_rec.get("seconds") or 0.0),
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0,
+                "probe_calls": 0,
+                "probe_confirmed": False,
+                "early_stop": "symbiotic_static",
+            }
+        else:
+            fb = dict(fallback_preds[task_id])
+            fb["static_seconds"] = float(static_rec.get("seconds") or 0.0)
+            combined[task_id] = fb
+    return combined
+
+
 def compute_method_metrics(tasks: list[dict], preds: dict[str, dict]) -> dict:
     n = len(tasks)
     rows = []
@@ -114,6 +161,7 @@ def compute_method_metrics(tasks: list[dict], preds: dict[str, dict]) -> dict:
 
     total_rounds = sum(rec["rounds"] for _, rec in rows)
     total_seconds = round(sum(rec["seconds"] for _, rec in rows), 3)
+    static_seconds = round(sum(float(rec.get("static_seconds") or 0.0) for _, rec in rows), 3)
     prompt_tokens = sum(rec["prompt_tokens"] for _, rec in rows)
     completion_tokens = sum(rec["completion_tokens"] for _, rec in rows)
     total_tokens = sum(rec["total_tokens"] for _, rec in rows)
@@ -132,7 +180,9 @@ def compute_method_metrics(tasks: list[dict], preds: dict[str, dict]) -> dict:
         "error": counts["ERROR"],
         "api_failure": counts["API_FAILURE"],
         "avg_rounds": round(total_rounds / n, 3) if n else 0.0,
+        "total_rounds": total_rounds,
         "total_seconds": total_seconds,
+        "static_seconds": static_seconds,
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
         "total_tokens": total_tokens,
@@ -150,9 +200,17 @@ def _fmt_pct_plain(val) -> str:
     return "--" if val is None else f"{100 * val:.1f}%"
 
 
+def _ordered_methods(methods: dict) -> list[str]:
+    ordered = [m for m in (*METHOD_ORDER, *OFFLINE_ROUTING_ORDER) if m in methods]
+    for m in methods:
+        if m not in ordered:
+            ordered.append(m)
+    return ordered
+
+
 def render_latex(report: dict) -> str:
     methods = report["methods"]
-    active = [m for m in METHOD_ORDER if m in methods]
+    active = _ordered_methods(methods)
     n = report["n"]
     pos = report["reachable"]
     neg = n - pos
@@ -208,7 +266,7 @@ def render_latex(report: dict) -> str:
 
 def print_console_table(report: dict):
     methods = report["methods"]
-    active = [m for m in METHOD_ORDER if m in methods]
+    active = _ordered_methods(methods)
     header = (
         f"{'Method':<32} {'Acc':>6} {'Y-P':>6} {'Y-R':>6} {'Y-F1':>6} "
         f"{'N-P':>6} {'N-R':>6} {'BalAcc':>7} {'Cov':>6} {'Rnd':>5} {'Time(s)':>8} {'Tokens':>9}"
@@ -248,10 +306,12 @@ def main():
     parser.add_argument("--symbiotic-1turn", type=Path, default=default_project / "symbiotic/llm/responses.jsonl")
     parser.add_argument("--symbiotic-multiturn", type=Path, default=default_project / "symbiotic/multiturn/responses.jsonl")
     parser.add_argument("--allow-missing", action="store_true", help="Skip methods whose output file does not exist yet")
+    parser.add_argument("--include-offline-routing", action="store_true", help="Include offline static-routing hybrid baselines")
+    parser.add_argument("--verify-hash", action="store_true", help="Verify input C source SHA-256 hashes against tasks.csv")
     args = parser.parse_args()
 
     tasks_mod = _load_tasks_module(args.project)
-    tasks = tasks_mod.load_dataset(args.project, args.dataset)
+    tasks = tasks_mod.load_dataset(args.project, args.dataset, verify_hash=args.verify_hash)
     if args.ids is not None:
         wanted = set(args.ids)
         tasks = [t for t in tasks if t["id"] in wanted]
@@ -277,6 +337,11 @@ def main():
 
     if not loaded:
         parser.error("No result files were found to evaluate")
+
+    if args.include_offline_routing and "symbiotic" in loaded:
+        for route_name, fb_name in OFFLINE_ROUTING_FALLBACKS.items():
+            if fb_name in loaded:
+                loaded[route_name] = combine_static_routing(loaded["symbiotic"], loaded[fb_name])
 
     methods_report = {
         name: compute_method_metrics(tasks, preds)

@@ -1,0 +1,16 @@
+{
+  "arm": "probe_feedback_ablation",
+  "ablation_mode": "probe_feedback",
+  "api": "https://api.deepseek.com/chat/completions",
+  "model": "deepseek-flash",
+  "model_release": "DeepSeek-V4.1-Flash-1017",
+  "dataset": "valid_sample.set",
+  "ids": null,
+  "thinking": "disabled",
+  "temperature": 0,
+  "max_tokens": 2048,
+  "probe_timeout": 10,
+  "concurrency": 6,
+  "ordering_seed": 224,
+  "n_tasks": 289
+}
